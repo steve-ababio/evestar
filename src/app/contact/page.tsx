@@ -18,6 +18,7 @@ import { contact, images, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { QuoteForm } from "@/components/site/QuoteForm";
+import { AccraServiceMap } from "@/components/site/AccraServiceMap";
 import {
   ParallaxImage,
   ScrollReveal,
@@ -249,7 +250,7 @@ export default function ContactPage() {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="group absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 flex items-center justify-between gap-3 rounded-lg bg-card/20 p-4 sm:p-5 shadow-soft backdrop-blur-md"
+                  className="group absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 flex items-center justify-between gap-3 rounded-lg bg-black/40 p-4 sm:p-5 shadow-soft backdrop-blur-md"
                 >
                   <div className="min-w-0">
                     <span className="block text-xs font-normal text-white">
@@ -300,7 +301,11 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
+      <AccraServiceMap
+          eyebrow="Visit Us"
+          title="Our Office Location in Accra"
+          subtitle="Find our office location in Accra using the interactive 3D map. Explore our location and get directions to visit us."
+      />
       {/* Band 5A: Centered FAQ Accordion */}
       <section className="container-page py-12 md:py-16">
         {/* <ScrollReveal direction="up" distance={16}>
@@ -316,7 +321,7 @@ export default function ContactPage() {
             Common questions about bookings, equipment, and service coverage across Accra.
           </p>
         </ScrollReveal>
-
+          {/* Band 6: Interactive 3D Accra Service Area Map */}
         <Accordion type="single" collapsible className="mx-auto mt-10 max-w-3xl">
           
           {contactFaqs.map(({ icon: Icon, q, a }) => (
@@ -337,6 +342,8 @@ export default function ContactPage() {
           ))}
         </Accordion>
       </section>
+
+      
 
       {/* Band 5B: Vibrant Mint Full-Width CTA Banner */}
       <section className="container-page pt-6 pb-20">
@@ -381,6 +388,13 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Band 6: Interactive 3D Main Office Map */}
+      <AccraServiceMap
+        eyebrow="Find our office"
+        title="Visit Our Main Office in East Legon"
+        subtitle="Explore our Walnut Street, East Legon location in 3D — rotate, zoom, or open directions in Google Maps."
+      />
     </>
   );
 }

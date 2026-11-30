@@ -1,25 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { images, services, testimonials } from "@/lib/site";
 import { QuoteForm } from "@/components/site/QuoteForm";
+import { EASE_OUT_EXPO } from "@/components/motion/primitives";
+
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 40 : -40,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -40 : 40,
+    opacity: 0,
+  }),
+};
 
 export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: string }) {
   const [selectedSlug, setSelectedSlug] = useState(defaultService);
-  const [activeReview, setActiveReview] = useState(0);
+  const [[activeReview, direction], setSlide] = useState<[number, number]>([0, 1]);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
 
   const selectedService = services.find((s) => s.slug === selectedSlug);
   const panelImage = selectedService?.image ?? images.interior;
   const review = testimonials[activeReview] ?? testimonials[0];
 
-  function prevReview() {
-    setActiveReview((i) => (i - 1 + testimonials.length) % testimonials.length);
+  function paginate(nextDirection: number) {
+    setSlide(([current]) => [
+      (current + nextDirection + testimonials.length) % testimonials.length,
+      nextDirection,
+    ]);
   }
 
-  function nextReview() {
-    setActiveReview((i) => (i + 1) % testimonials.length);
-  }
+  useEffect(() => {
+    if (paused || reduced) return;
+    const timer = setInterval(() => {
+      paginate(1);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [paused, reduced]);
 
   return (
     <div className="rounded-[2rem] bg-white p-3 shadow-soft sm:p-5 lg:p-5">
@@ -37,19 +63,52 @@ export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: str
           />
 
           {/* Bottom Frosted Testimonial Card */}
-          <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-black/40 p-6 text-white backdrop-blur-md">
-            <p className="min-h-[4.5rem] text-[15px] leading-relaxed text-white/95">
-              &ldquo;{review.text}&rdquo;
-            </p>
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+            className="absolute inset-x-5 bottom-5 overflow-hidden rounded-2xl border border-white/15 bg-black/40 p-6 text-white backdrop-blur-md"
+          >
+            <div className="overflow-hidden">
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                <motion.div
+                  key={activeReview}
+                  custom={direction}
+                  variants={reduced ? undefined : slideVariants}
+                  initial={reduced ? { opacity: 0 } : "enter"}
+                  animate={reduced ? { opacity: 1 } : "center"}
+                  exit={reduced ? { opacity: 0 } : "exit"}
+                  transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+                >
+                  <p className="min-h-[4.5rem] text-[15px] leading-relaxed text-white/95">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
             <div className="mt-5 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-white">{review.name}</p>
-                <p className="text-xs text-white/65">Verified Client · {review.date}</p>
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <AnimatePresence mode="wait" custom={direction} initial={false}>
+                  <motion.div
+                    key={activeReview}
+                    custom={direction}
+                    variants={reduced ? undefined : slideVariants}
+                    initial={reduced ? { opacity: 0 } : "enter"}
+                    animate={reduced ? { opacity: 1 } : "center"}
+                    exit={reduced ? { opacity: 0 } : "exit"}
+                    transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+                  >
+                    <p className="truncate text-sm font-medium text-white">{review.name}</p>
+                    <p className="text-xs text-white/65">Verified Client · {review.date}</p>
+                  </motion.div>
+                </AnimatePresence>
               </div>
               <div className="flex shrink-0 items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={prevReview}
+                  onClick={() => paginate(-1)}
                   aria-label="Previous client review"
                   className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/15"
                 >
@@ -57,7 +116,7 @@ export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: str
                 </button>
                 <button
                   type="button"
-                  onClick={nextReview}
+                  onClick={() => paginate(1)}
                   aria-label="Next client review"
                   className="grid size-10 cursor-pointer place-items-center rounded-full bg-white text-black transition-transform hover:scale-105"
                 >

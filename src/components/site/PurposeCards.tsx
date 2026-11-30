@@ -105,19 +105,19 @@ export function PurposeCards({
             d="M 110 240 C 80 350, 250 380, 411 360"
             fill="none"
             vectorEffect="non-scaling-stroke"
-            style={{ pathLength: reduced ? 1 : path1Length }}
+            style={reduced ? undefined : { pathLength: path1Length }}
           />
           <motion.path
             d="M 789 300 C 850 300, 900 290, 900 240"
             fill="none"
             vectorEffect="non-scaling-stroke"
-            style={{ pathLength: reduced ? 1 : path2Length }}
+            style={reduced ? undefined : { pathLength: path2Length }}
           />
           <motion.path
             d="M 880 0 C 850 -110, 1090 -120, 1040 0"
             fill="none"
             vectorEffect="non-scaling-stroke"
-            style={{ pathLength: reduced ? 1 : path3Length }}
+            style={reduced ? undefined : { pathLength: path3Length }}
           />
         </g>
       </svg>

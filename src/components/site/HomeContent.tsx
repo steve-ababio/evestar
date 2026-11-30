@@ -21,6 +21,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { contact, images, services, testimonials } from "@/lib/site";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { ServiceProcessSection } from "@/components/site/ServiceTimeline";
+import { AccraServiceMap } from "@/components/site/AccraServiceMap";
 import {
   CountUpMetric,
   EASE_OUT_EXPO,
@@ -466,6 +467,9 @@ export function HomeContent() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Accra 3D Service Area Map */}
+      <AccraServiceMap />
 
       {/* Quote */}
       <section className="container-page py-8">
