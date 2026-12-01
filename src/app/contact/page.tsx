@@ -388,13 +388,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Band 6: Interactive 3D Main Office Map */}
-      <AccraServiceMap
-        eyebrow="Find our office"
-        title="Visit Our Main Office in East Legon"
-        subtitle="Explore our Walnut Street, East Legon location in 3D — rotate, zoom, or open directions in Google Maps."
-      />
     </>
   );
 }
