@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Map as MapLibreMap, Marker, type StyleSpecification } from "maplibre-gl";
+import {
+  Map as MapLibreMap,
+  Marker,
+  setWorkerUrl,
+  type StyleSpecification,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
   ArrowUpRight,
@@ -21,13 +26,25 @@ const MAIN_OFFICE = {
   address: "Walnut Street, East Legon",
   city: "Accra, Ghana",
   coords: [-0.151779, 5.638803] as [number, number], // [lng, lat]
-  zoom: 15.8,
-  pitch: 58,
-  bearing: -22,
+  zoom: 16.2,
+  pitch: 64,
+  bearing: -24,
 };
 
 const CARTO_POSITRON_STYLE =
   "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
+
+// The bundler can't locate MapLibre's web worker on its own ("Worker failed to load").
+// Serve the prebuilt worker from /public instead. Copy it there with:
+//   cp node_modules/maplibre-gl/dist/maplibre-gl-csp-worker.js public/
+if (typeof window !== "undefined") {
+  setWorkerUrl("/maplibre-gl-worker.js");
+}
+
+// Vector tiles (OpenMapTiles schema) used for 3D buildings when the base style
+// has no vector source of its own (e.g. the raster OSM fallback).
+const BUILDINGS_FALLBACK_SOURCE_ID = "accra-buildings-fallback";
+const BUILDINGS_FALLBACK_TILEJSON = "https://tiles.openfreemap.org/planet";
 
 const OSM_FALLBACK_STYLE: StyleSpecification = {
   version: 8,
@@ -52,19 +69,12 @@ const OSM_FALLBACK_STYLE: StyleSpecification = {
   ],
 };
 
-function makeOfficeBeaconGeoJSON(coords: [number, number], radiusMeters = 75) {
+function makeOfficeBuildingGeoJSON(coords: [number, number], halfWidthMeters = 22, halfDepthMeters = 16) {
   const [lng, lat] = coords;
-  const points = 32;
-  const ring: [number, number][] = [];
   const earthRadius = 6378137;
   const latRad = (lat * Math.PI) / 180;
-
-  for (let i = 0; i <= points; i++) {
-    const angle = (i / points) * Math.PI * 2;
-    const dx = (radiusMeters * Math.cos(angle)) / (earthRadius * Math.cos(latRad));
-    const dy = (radiusMeters * Math.sin(angle)) / earthRadius;
-    ring.push([lng + (dx * 180) / Math.PI, lat + (dy * 180) / Math.PI]);
-  }
+  const dLng = (halfWidthMeters / (earthRadius * Math.cos(latRad))) * (180 / Math.PI);
+  const dLat = (halfDepthMeters / earthRadius) * (180 / Math.PI);
 
   return {
     type: "FeatureCollection" as const,
@@ -74,7 +84,15 @@ function makeOfficeBeaconGeoJSON(coords: [number, number], radiusMeters = 75) {
         properties: {},
         geometry: {
           type: "Polygon" as const,
-          coordinates: [ring],
+          coordinates: [
+            [
+              [lng - dLng, lat - dLat],
+              [lng + dLng, lat - dLat],
+              [lng + dLng, lat + dLat],
+              [lng - dLng, lat + dLat],
+              [lng - dLng, lat - dLat],
+            ],
+          ],
         },
       },
     ],
@@ -101,6 +119,8 @@ export function AccraServiceMap({
   useEffect(() => {
     const container = mapContainerRef.current;
     if (!container || mapRef.current) return;
+
+    setWorkerUrl("/maplibre-gl-worker.js");
 
     const map = new MapLibreMap({
       container,
@@ -147,69 +167,164 @@ export function AccraServiceMap({
       .addTo(map);
 
     function add3DLayers() {
+      try {
+        apply3DLayers();
+      } catch (err) {
+        // Never let a 3D-layer problem blank the base map
+        console.error("[AccraServiceMap] 3D layer setup failed:", err);
+      }
+    }
+
+    function apply3DLayers() {
       const style = map.getStyle();
-      const vectorSourceId = Object.keys(style.sources ?? {}).find(
+      if (!style) return;
+      const layers = style.layers ?? [];
+
+      // Crisp directional lighting for 3D building faces and roofs
+      map.setLight({
+        anchor: "viewport",
+        color: "#ffffff",
+        intensity: 0.75,
+        position: [1.4, 210, 35],
+      });
+
+      // Hide flat 2D building fills so 3D extrusions render cleanly
+      for (const layer of layers) {
+        if (layer.type === "fill" && layer.id.toLowerCase().includes("building")) {
+          map.setLayoutProperty(layer.id, "visibility", "none");
+        }
+      }
+
+      const firstSymbolLayerId = layers.find((l) => l.type === "symbol")?.id;
+
+      let vectorSourceId = Object.keys(style.sources ?? {}).find(
         (key) => style.sources[key]?.type === "vector"
       );
 
+      // The raster OSM fallback has no building data, so add a vector source
+      if (!vectorSourceId) {
+        if (!map.getSource(BUILDINGS_FALLBACK_SOURCE_ID)) {
+          map.addSource(BUILDINGS_FALLBACK_SOURCE_ID, {
+            type: "vector",
+            url: BUILDINGS_FALLBACK_TILEJSON,
+          });
+        }
+        vectorSourceId = BUILDINGS_FALLBACK_SOURCE_ID;
+      }
+
       if (vectorSourceId && !map.getLayer("accra-3d-buildings")) {
-        map.addLayer({
-          id: "accra-3d-buildings",
-          source: vectorSourceId,
-          "source-layer": "building",
-          type: "fill-extrusion",
-          minzoom: 12,
-          paint: {
-            "fill-extrusion-color": [
-              "interpolate",
-              ["linear"],
-              ["coalesce", ["get", "render_height"], 10],
-              0,
-              "#dfe4ea",
-              20,
-              "#cbd3dc",
-              50,
-              "#b4bfcb",
-            ],
-            "fill-extrusion-height": ["coalesce", ["get", "render_height"], 12],
-            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-            "fill-extrusion-opacity": 0.88,
+        map.addLayer(
+          {
+            id: "accra-3d-buildings",
+            source: vectorSourceId,
+            "source-layer": "building",
+            type: "fill-extrusion",
+            minzoom: 12,
+            paint: {
+              "fill-extrusion-color": [
+                "interpolate",
+                ["linear"],
+                ["coalesce", ["get", "render_height"], ["get", "height"], 14],
+                0,
+                "#dbe2ea",
+                18,
+                "#b8c4d0",
+                45,
+                "#8899aa",
+              ],
+              "fill-extrusion-height": [
+                "max",
+                18,
+                ["*", 1.8, ["coalesce", ["get", "render_height"], ["get", "height"], 14]],
+              ],
+              "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+              "fill-extrusion-vertical-gradient": true,
+              "fill-extrusion-opacity": 0.95,
+            },
           },
+          firstSymbolLayerId
+        );
+      }
+
+      if (!map.getSource("main-office-podium")) {
+        map.addSource("main-office-podium", {
+          type: "geojson",
+          data: makeOfficeBuildingGeoJSON(MAIN_OFFICE.coords, 30, 22),
         });
+      }
+
+      if (!map.getLayer("main-office-podium-extrusion")) {
+        map.addLayer(
+          {
+            id: "main-office-podium-extrusion",
+            type: "fill-extrusion",
+            source: "main-office-podium",
+            paint: {
+              "fill-extrusion-color": "#14b8a6",
+              "fill-extrusion-height": 10,
+              "fill-extrusion-base": 0,
+              "fill-extrusion-vertical-gradient": true,
+              "fill-extrusion-opacity": 0.85,
+            },
+          },
+          firstSymbolLayerId
+        );
       }
 
       if (!map.getSource("main-office-beacon")) {
         map.addSource("main-office-beacon", {
           type: "geojson",
-          data: makeOfficeBeaconGeoJSON(MAIN_OFFICE.coords),
+          data: makeOfficeBuildingGeoJSON(MAIN_OFFICE.coords, 18, 13),
         });
       }
 
       if (!map.getLayer("main-office-extrusion")) {
-        map.addLayer({
-          id: "main-office-extrusion",
-          type: "fill-extrusion",
-          source: "main-office-beacon",
-          paint: {
-            "fill-extrusion-color": "#0f766e",
-            "fill-extrusion-height": 26,
-            "fill-extrusion-base": 0,
-            "fill-extrusion-opacity": 0.4,
+        map.addLayer(
+          {
+            id: "main-office-extrusion",
+            type: "fill-extrusion",
+            source: "main-office-beacon",
+            paint: {
+              "fill-extrusion-color": "#0f766e",
+              "fill-extrusion-height": 52,
+              "fill-extrusion-base": 0,
+              "fill-extrusion-vertical-gradient": true,
+              "fill-extrusion-opacity": 0.96,
+            },
           },
-        });
+          firstSymbolLayerId
+        );
       }
 
       map.resize();
     }
 
-    map.on("style.load", add3DLayers);
+    let styleLoaded = false;
 
-    map.on("error", () => {
-      if (!fallbackAppliedRef.current) {
-        fallbackAppliedRef.current = true;
-        map.setStyle(OSM_FALLBACK_STYLE);
-      }
+    function applyFallbackStyle() {
+      if (fallbackAppliedRef.current) return;
+      fallbackAppliedRef.current = true;
+      map.setStyle(OSM_FALLBACK_STYLE);
+    }
+
+    map.on("style.load", () => {
+      styleLoaded = true;
+      add3DLayers();
     });
+    // Safety net: make sure layers are added once everything has loaded
+    map.on("load", add3DLayers);
+
+    map.on("error", (e) => {
+      console.warn("[AccraServiceMap] map error:", e?.error ?? e);
+      // Tile/source errors are common and must not replace the vector style
+      const err = e as unknown as { sourceId?: string; tile?: unknown };
+      if (!styleLoaded && !err.sourceId && !err.tile) applyFallbackStyle();
+    });
+
+    // If the base style never loads (blocked/slow network), fall back to OSM
+    const styleTimeout = window.setTimeout(() => {
+      if (!styleLoaded) applyFallbackStyle();
+    }, 8000);
 
     map.on("dragstart", () => {
       setIsOrbiting(false);
@@ -221,6 +336,7 @@ export function AccraServiceMap({
     resizeObserver.observe(container);
 
     return () => {
+      window.clearTimeout(styleTimeout);
       resizeObserver.disconnect();
       markerRef.current?.remove();
       markerRef.current = null;
