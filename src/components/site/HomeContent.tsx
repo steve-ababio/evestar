@@ -131,10 +131,10 @@ export function HomeContent() {
       {/* Hero */}
       <section className="container-page px-0 md:px-5 max-w-full w-full md:max-w-[150rem] pt-0 md:pt-3">
         <div ref={heroRef} className="relative overflow-hidden md:rounded-[2rem] bg-secondary">
-          {/* Top-center cutout notch that cradles the floating navbar (desktop only) */}
+          {/* Top-center cutout notch that cradles the floating navbar (tablet & desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-px left-1/2 z-20 hidden -translate-x-1/2 items-start lg:flex"
+            className="pointer-events-none absolute -top-px left-1/2 z-20 hidden -translate-x-1/2 items-start md:flex"
           >
             <svg
               viewBox="0 0 24 24"
@@ -143,7 +143,7 @@ export function HomeContent() {
             >
               <path d="M24 0H0C13.255 0 24 10.745 24 24V0Z" fill="currentColor" />
             </svg>
-            <div className="h-[4.375rem] w-[54.5rem] rounded-b-[2rem] bg-background" />
+            <div className="h-[4.125rem] w-[29.25rem] rounded-b-[2rem] bg-background lg:h-[4.375rem] lg:w-[55.5rem] xl:w-[57.5rem]" />
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -383,7 +383,7 @@ export function HomeContent() {
           />
           <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             {feats.map(({ icon: Icon, t, d }) => (
-              <div key={t} className="h-full rounded-2xl bg-card p-6 shadow-soft">
+              <div key={t} className="h-full rounded-2xl bg-card p-6 md:shadow-soft">
                 <Icon className="size-7 text-accent" />
                 <h3 className="mt-4 text-lg text-primary">{t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d}</p>
