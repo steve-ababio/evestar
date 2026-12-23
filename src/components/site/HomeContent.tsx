@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -58,8 +58,41 @@ const faqs: [string, string][] = [
   ],
 ];
 
+const HERO_HEADLINE = "Sparkling Residential & Commercial Cleaning in Accra";
+
 export function HomeContent() {
   const reduced = useReducedMotion();
+  const [typedCount, setTypedCount] = useState(0);
+  const [typingDone, setTypingDone] = useState(false);
+
+  useEffect(() => {
+    if (reduced) {
+      setTypedCount(HERO_HEADLINE.length);
+      setTypingDone(true);
+      return;
+    }
+
+    setTypedCount(0);
+    setTypingDone(false);
+
+    let index = 0;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const startDelay = setTimeout(() => {
+      interval = setInterval(() => {
+        index += 1;
+        setTypedCount(index);
+        if (index >= HERO_HEADLINE.length) {
+          if (interval) clearInterval(interval);
+          setTypingDone(true);
+        }
+      }, 34);
+    }, 180);
+
+    return () => {
+      clearTimeout(startDelay);
+      if (interval) clearInterval(interval);
+    };
+  }, [reduced]);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroScroll } = useScroll({
@@ -127,34 +160,54 @@ export function HomeContent() {
             transition={{ duration: 1.3, ease: EASE_OUT_EXPO }}
           >
             <motion.img
-              src={images.cleaning}
+              src={images.hero}
               alt="A Polished by Evestair cleaner wiping glass in a bright office"
               width={1200}
               height={912}
               style={reduced ? undefined : { y: heroImgY, scale: heroImgScale }}
-              className="h-full w-full object-cover object-[70%_center] will-change-transform"
+              className="h-full w-full object-cover object-[58%_25%] will-change-transform lg:object-[70%_center]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 lg:bg-gradient-to-r lg:from-black/70 lg:via-black/48 lg:to-black/20"
             />
           </motion.div>
 
-          <div className="relative grid min-h-[85vh] items-center p-4 pt-20 sm:p-8 sm:pt-24 md:p-12 md:pt-28 lg:grid-cols-2">
-            <div className="relative overflow-hidden rounded-3xl bg-card/95 p-6 shadow-soft backdrop-blur sm:p-8 md:p-10">
-              <SplitTextReveal
-                as="h1"
-                mode="mount"
-                delay={0.12}
-                text="Sparkling Residential & Commercial Cleaning in Accra"
-                className="text-3xl leading-[1.14] font-semibold text-primary sm:text-4xl md:text-5xl"
-              />
+          <div className="relative grid min-h-[85vh] items-end px-5 pt-44 pb-8 sm:items-center sm:p-8 sm:pt-24 md:p-12 md:pt-28 lg:grid-cols-2">
+            <div className="relative max-w-xl p-1 sm:p-6 md:p-10">
+              <h1
+                aria-label={HERO_HEADLINE}
+                className="relative text-[1.95rem] leading-[1.15] font-semibold text-white sm:text-4xl md:text-5xl"
+              >
+                {/* Reserve full height so layout never shifts while typing */}
+                <span aria-hidden="true" className="pointer-events-none select-none opacity-0">
+                  {HERO_HEADLINE}
+                </span>
+                <span aria-hidden="true" className="absolute inset-0">
+                  {HERO_HEADLINE.slice(0, typedCount)}
+                  {!reduced && (
+                    <motion.span
+                      animate={{ opacity: typingDone ? [1, 0, 1, 0] : [1, 0] }}
+                      transition={
+                        typingDone
+                          ? { duration: 1.4, times: [0, 0.35, 0.7, 1] }
+                          : { duration: 0.6, repeat: Infinity, ease: "linear" }
+                      }
+                      className="ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] rounded-full bg-mint align-baseline"
+                    />
+                  )}
+                </span>
+              </h1>
               <motion.p
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.35, ease: EASE_OUT_EXPO }}
-                className="mt-4 sm:mt-5 text-sm sm:text-base text-muted-foreground"
+                className="mt-3.5 max-w-md text-[15px] leading-relaxed text-white/90 sm:mt-5 sm:text-base"
               >
                 From homes and offices to construction sites, events and vehicles — professional cleaning with
                 attention to every detail.
               </motion.p>
-              <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
                 <Button asChild variant="mint" size="xl" className="w-full sm:w-auto">
                   <Link href="/quote">Free Quote</Link>
                 </Button>
@@ -174,7 +227,7 @@ export function HomeContent() {
                     },
                   },
                 }}
-                className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground"
+                className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/90 sm:mt-7 sm:text-sm"
               >
                 {["Professional", "Trusted", "UK standards"].map((x) => (
                   <motion.li

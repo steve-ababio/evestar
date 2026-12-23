@@ -1,9 +1,7 @@
 import type { StaticImageData } from "next/image";
 import interiorImg from "@/assets/hero-interior.jpg";
-import officeImg from "@/assets/office-cleaning.jpg";
 import vehicleImg from "@/assets/vehicle-care.jpg";
 import eventImg from "@/assets/eventclean.jpg";
-import cleaningImg from "@/assets/cleaning-bg.jpg";
 import vacuumImg from "@/assets/vacuum.jpg";
 import carpetImg from "@/assets/carpet.jpg";
 import moveInOutImg from "@/assets/moveinout.jpg";
@@ -13,7 +11,17 @@ import truckImg from "@/assets/truck.jpg";
 import sofaImg from "@/assets/sofa.jpg";
 import windowImg from "@/assets/window.jpg";
 import suppliesImg from "@/assets/supplies.jpg";
-
+import bgImg from "@/assets/hero-cleaning.jpeg"
+import eventBefore from "@/assets/works/events-before.jpg"
+import eventAfter from "@/assets/works/events-after.jpg"
+import carpetBefore from "@/assets/works/carpet-before.jpg"
+import carpetAfter from "@/assets/works/carpet-after.jpg"
+import moveBefore from "@/assets/works/move-before.jpg"
+import moveAfter from "@/assets/works/move-after.jpg"
+import windowBefore from "@/assets/works/window-before.jpg"
+import windowAfter from "@/assets/works/window-after.jpg"
+import truckBefore from "@/assets/works/truck-before.jpg"
+import truckAfter from "@/assets/works/truck-after.jpg"
 
 export const contact = {
   name: "Polished by Evestair Ghana",
@@ -35,8 +43,6 @@ const resolveImg = (img: string | StaticImageData | { src: string }) =>
 
 export const images = {
   interior: resolveImg(interiorImg),
-  office: resolveImg(officeImg),
-  cleaning:resolveImg(cleaningImg),
   vehicle: resolveImg(vehicleImg),
   event: resolveImg(eventImg),
   chores:resolveImg(vacuumImg),
@@ -47,7 +53,18 @@ export const images = {
   truck:resolveImg(truckImg),
   sofa:resolveImg(sofaImg),
   window:resolveImg(windowImg),
-  supplies:resolveImg(suppliesImg)
+  supplies:resolveImg(suppliesImg),
+  hero:resolveImg(bgImg),
+  eventsBefore:resolveImg(eventBefore),
+  eventsAfter:resolveImg(eventAfter),
+  carpetBefore:resolveImg(carpetBefore),
+  carpetAfter:resolveImg(carpetAfter),
+  moveBefore:resolveImg(moveBefore),
+  moveAfter:resolveImg(moveAfter),
+  windowBefore:resolveImg(windowBefore),
+  windowAfter:resolveImg(windowAfter),
+  truckBefore:resolveImg(truckBefore),
+  truckAfter:resolveImg(truckAfter),
 };
 
 export type ServiceProcessStep = {

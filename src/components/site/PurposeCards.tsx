@@ -144,7 +144,7 @@ export function PurposeCards({
         {items.map((item, i) => (
           <div key={item.title} className={i === 1 ? "lg:mt-48" : ""}>
             <StaggerItem className="h-full">
-              <article className="flex h-full flex-col rounded-2xl bg-white p-6 sm:p-7 shadow-soft lg:h-[15rem]">
+              <article className="flex h-full flex-col rounded-2xl bg-white p-6 sm:p-7 md:shadow-soft lg:h-[15rem]">
                 <h3 className="text-base font-semibold tracking-wide text-primary uppercase">
                   <span className="mr-2 text-lg text-accent">
                     {String(i + 1).padStart(2, "0")}/

@@ -1,9 +1,45 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
+
 /**
  * Minimalist geometric vector artwork for all 11 services plus the All Services overview card.
  */
 export function ServiceCardIllustration({ slug, dark }: { slug: string; dark: boolean }) {
+  const reduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={false}
+      animate={
+        reduced
+          ? { scale: dark ? 1.04 : 1 }
+          : dark
+            ? {
+                scale: 1.1,
+                rotate: -3,
+                y: [-3, -7, -3],
+                transition: {
+                  scale: { type: "spring", stiffness: 280, damping: 20 },
+                  rotate: { type: "spring", stiffness: 280, damping: 20 },
+                  y: { duration: 2.2, repeat: Infinity, ease: "easeInOut" },
+                },
+              }
+            : {
+                scale: 1,
+                rotate: 0,
+                y: 0,
+                transition: { type: "spring", stiffness: 300, damping: 24 },
+              }
+      }
+      className="relative"
+    >
+      <IllustrationArtwork slug={slug} dark={dark} />
+    </motion.div>
+  );
+}
+
+function IllustrationArtwork({ slug, dark }: { slug: string; dark: boolean }) {
   const baseFill = dark ? "rgba(255,255,255,0.12)" : "var(--mint)";
   const solidFill = dark ? "rgba(255,255,255,0.18)" : "var(--primary)";
   const accentFill = dark ? "var(--mint)" : "var(--accent)";

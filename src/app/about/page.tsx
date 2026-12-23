@@ -78,7 +78,7 @@ export default function AboutPage() {
       {/* Standalone About Description Section */}
       <section className="section">
         <div className="container-page">
-          <div className="grid items-center gap-10 rounded-[2rem] bg-muted/60 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+          <div className="grid items-center gap-10 rounded-[2rem] bg-muted/60 px-5 py-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
             <div className="lg:col-span-7">
               <ScrollReveal direction="up" distance={14}>
                 <p className="eyebrow">Who we are</p>
@@ -136,7 +136,7 @@ export default function AboutPage() {
       {/* How We Help Section */}
       <section className="section pt-0">
         <div className="container-page">
-          <div className="rounded-[2rem] border border-border/80 bg-card p-6 sm:p-10 lg:p-12">
+          <div className="rounded-[2rem] bg-card p-2  sm:py-10 lg:py-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <ScrollReveal direction="up" distance={14}>
@@ -171,7 +171,7 @@ export default function AboutPage() {
                   delay={idx * 0.05}
                   className="rounded-2xl bg-secondary/45 p-5"
                 >
-                  <span className="text-xs font-semibold tracking-wider text-accent uppercase">
+                  <span className="text-sm md:text-lg font-semibold tracking-wider opacity-30 text-accent uppercase">
                     0{idx + 1}
                   </span>
                   <h3 className="mt-2 text-lg font-medium text-primary">{area.title}</h3>

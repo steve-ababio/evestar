@@ -352,50 +352,82 @@ export function SiteHeader() {
         </AnimatePresence>
       </div>
 
-      {/* Modern Glass Mobile Drawer */}
+      {/* Full-Screen Top-Down Curtain Mobile Menu (matches entertainmentweekghana.com) */}
       <AnimatePresence initial={false}>
         {open && (
           <motion.nav
-            initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0, y: -8 }}
-            animate={{ height: "auto", opacity: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0, y: -8 }}
-            transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="pointer-events-auto mt-2 w-full max-w-md overflow-hidden rounded-3xl border border-white/75 bg-white/78 text-primary backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_50px_-12px_oklch(0.24_0.055_258/0.18)] lg:hidden"
+            initial={reduced ? { opacity: 0 } : { height: 0 }}
+            animate={reduced ? { opacity: 1 } : { height: "100dvh" }}
+            exit={reduced ? { opacity: 0 } : { height: 0 }}
+            transition={{ duration: 0.45, ease: [0.5, 1, 0.89, 1] }}
+            className="pointer-events-auto fixed inset-x-0 top-0 z-[60] overflow-hidden bg-white text-primary will-change-[height] lg:hidden"
             aria-label="Mobile"
           >
-            <div className="flex flex-col gap-1 p-4">
-              {[{ href: "/services", label: "Services" }, ...nav].map((n, idx) => {
-                const isActive =
-                  n.href === "/services" ? isServicesActive : pathname === n.href;
-                return (
-                  <motion.div
-                    key={n.href}
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.25, delay: reduced ? 0 : idx * 0.04, ease: EASE_OUT_EXPO }}
-                  >
-                    <Link
-                      href={n.href}
-                      onClick={() => setOpen(false)}
-                      className={`flex items-center justify-between rounded-xl px-3 py-3 text-base transition-colors hover:bg-white/70 ${
-                        isActive ? "bg-white/80 text-accent font-semibold" : "text-primary/75 font-medium"
-                      }`}
+            <div className="flex h-[100dvh] flex-col justify-between px-6 pt-5 pb-10">
+              {/* Top Header Row inside Curtain */}
+              <div className="flex items-center justify-between">
+                <div onClick={() => setOpen(false)}>
+                  <Logo />
+                </div>
+                <motion.button
+                  whileTap={reduced ? undefined : { scale: 0.9 }}
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-secondary/70 text-primary transition-colors hover:bg-secondary"
+                >
+                  <X className="size-5" />
+                </motion.button>
+              </div>
+
+              {/* Centered Navigation Links */}
+              <div className="flex flex-col items-center gap-2 text-center">
+                {[{ href: "/services", label: "Services" }, ...nav].map((n, idx) => {
+                  const isActive =
+                    n.href === "/services" ? isServicesActive : pathname === n.href;
+                  return (
+                    <motion.div
+                      key={n.href}
+                      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                      transition={{
+                        duration: 0.32,
+                        delay: reduced ? 0 : 0.1 + idx * 0.04,
+                        ease: [0.5, 1, 0.89, 1],
+                      }}
                     >
-                      <span>{n.label}</span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
+                      <Link
+                        href={n.href}
+                        onClick={() => setOpen(false)}
+                        className={`inline-block rounded-full px-5 py-2 text-2xl tracking-tight transition-colors ${
+                          isActive
+                            ? "font-semibold text-accent"
+                            : "font-medium text-primary hover:text-accent"
+                        }`}
+                      >
+                        {n.label}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom CTA */}
               <motion.div
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: reduced ? 0 : 0.2, ease: EASE_OUT_EXPO }}
-                className="mt-2"
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                transition={{
+                  duration: 0.35,
+                  delay: reduced ? 0 : 0.28,
+                  ease: [0.5, 1, 0.89, 1],
+                }}
+                className="mx-auto w-full max-w-xs"
               >
                 <Link
                   href="/quote"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent"
+                  className="inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent"
                 >
                   Request a Quote
                   <ArrowUpRight className="size-4" />

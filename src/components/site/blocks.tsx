@@ -70,16 +70,18 @@ export function PageIntro({
 
 export function ServiceCard({ s }: { s: Service }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-accent">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors">
       <Link href={`/services/${s.slug}`} className="block aspect-[4/3] overflow-hidden">
-        <img
-          src={s.image}
-          alt={`${s.title} by Polished by Evestair in Accra`}
-          loading="lazy"
-          width={1200}
-          height={912}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-        />
+        <div className="px-2 pt-2 h-full w-full">
+          <img
+            src={s.image}
+            alt={`${s.title} by Polished by Evestair in Accra`}
+            loading="lazy"
+            width={1200}
+            height={912}
+            className="h-full w-full rounded-xl object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+          />
+        </div>
       </Link>
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow">{s.category}</p>
@@ -669,11 +671,17 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
       {/* Bottom Row: Client Details (No Avatar) on Left, Index on Right */}
       <div className="mt-12 flex items-end justify-between gap-6 sm:mt-16">
         <figcaption className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[#161616]">{t.name}, Bark</p>
+          <div className="flex items-center gap-1.5">
+            <p className="truncate text-sm font-semibold text-[#161616]">{t.name}, Bark</p>
+            <span
+              title="Verified client"
+              aria-label="Verified client"
+              className="inline-grid size-4 shrink-0 place-items-center rounded-full bg-accent text-white"
+            >
+              <Check className="size-2.5 stroke-[3]" />
+            </span>
+          </div>
           <p className="mt-1 text-[10.5px] font-medium tracking-[0.08em] text-[#7a7a7a] uppercase">
-            Verified Client
-          </p>
-          <p className="text-[10.5px] font-medium tracking-[0.08em] text-[#7a7a7a] uppercase">
             {t.date}
           </p>
         </figcaption>

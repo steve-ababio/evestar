@@ -157,12 +157,7 @@ export function SiteFooter() {
           className="pointer-events-none relative select-none overflow-hidden pt-3"
         >
           <p
-            style={{
-              backgroundImage: "radial-gradient(circle, #000000 2.4px, transparent 2.45px)",
-              backgroundSize: "8px 8px",
-              backgroundPosition: "center",
-            }}
-            className="translate-y-[0%] bg-clip-text text-center font-sans text-[clamp(4.25rem,21vw,17.25rem)] leading-[0.84] font-bold tracking-[-0.055em] text-transparent"
+            className="translate-y-[0%] bg-clip-text bg-center text-center font-sans text-[clamp(4.25rem,21vw,17.25rem)] leading-[0.84] font-bold tracking-[-0.055em] text-transparent [background-image:radial-gradient(circle,#000000_1.35px,transparent_1.4px)] [background-size:4.5px_4.5px] md:[background-image:radial-gradient(circle,#000000_2.4px,transparent_2.45px)] md:[background-size:8px_8px]"
           >
             Evestar
           </p>

@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: [
     '172.20.10.2', 
-    '192.168.100.38',
+    '192.168.1.3',
     '100.127.255.132'
   ],
 };
