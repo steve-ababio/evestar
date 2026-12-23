@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { CheckCircle2 } from "lucide-react";
@@ -10,6 +10,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { services, whatsappLink } from "@/lib/site";
+import {
+  getPreferenceCookie,
+  PREF_COOKIES,
+  setPreferenceCookie,
+} from "@/lib/cookies";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(100),
@@ -51,8 +56,18 @@ export function QuoteForm({
   const [consent, setConsent] = useState(false);
   const selected = services.find((s) => s.slug === service);
 
+  useEffect(() => {
+    if (defaultService) return;
+    const savedService = getPreferenceCookie(PREF_COOKIES.service);
+    if (savedService && services.some((s) => s.slug === savedService)) {
+      setService(savedService);
+      onServiceChange?.(savedService);
+    }
+  }, [defaultService, onServiceChange]);
+
   function handleServiceChange(value: string) {
     setService(value);
+    setPreferenceCookie(PREF_COOKIES.service, value);
     onServiceChange?.(value);
   }
 

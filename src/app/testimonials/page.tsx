@@ -23,7 +23,7 @@ export default function TestimonialsPage() {
         text="Reviews from customers of our UK operations, published on Bark."
         showGrid
       />
-      <section className="section">
+      <section className="section bg-muted/45">
         <div className="container-page">
           <TestimonialGrid />
         </div>

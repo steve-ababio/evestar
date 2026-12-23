@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { CookieConsent } from "@/components/site/CookieConsent";
 import { Toaster } from "@/components/ui/sonner";
 import { PageEntrance, SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 
@@ -54,6 +55,7 @@ export default function RootLayout({
             <PageEntrance>{children}</PageEntrance>
           </main>
           <SiteFooter />
+          <CookieConsent />
           <Toaster />
         </SmoothScrollProvider>
       </body>

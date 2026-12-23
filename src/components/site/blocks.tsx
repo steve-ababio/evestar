@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Star, Search, FileText, BrushCleaning, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Star, Search, FileText, BrushCleaning, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { differentiators, steps, testimonials, whatsappLink, type Service } from "@/lib/site";
 import {
@@ -540,33 +540,228 @@ export function Steps() {
   );
 }
 
+const reviewCarouselVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 72 : -72,
+    opacity: 0,
+    scale: 0.985,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -72 : 72,
+    opacity: 0,
+    scale: 0.985,
+  }),
+};
+
 export function TestimonialGrid({ limit }: { limit?: number }) {
-  const list = limit ? testimonials.slice(0, limit) : testimonials;
-  return (
-    <div>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {list.map((t) => (
-          <figure key={t.name} className="flex h-full flex-col rounded-2xl border border-border bg-card p-7">
-            <div className="flex gap-0.5 text-accent" aria-label="5 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-4 fill-current" />
-              ))}
-            </div>
-            <blockquote className="mt-5 flex-1 font-display text-xl leading-snug text-primary">
-              “{t.text}”
-            </blockquote>
-            <figcaption className="mt-6 text-sm">
-              <span className="font-semibold text-foreground">{t.name}</span>
-              <span className="block text-muted-foreground">{t.date} · Bark, UK operations</span>
-            </figcaption>
-          </figure>
-        ))}
+  const reduced = useReducedMotion();
+  const baseList = limit ? testimonials.slice(0, limit) : testimonials;
+  const total = baseList.length;
+
+  const [ordered, setOrdered] = useState(() =>
+    baseList.map((item, index) => ({ ...item, originalIndex: index })),
+  );
+  const [isTabletOrDesktop, setIsTabletOrDesktop] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  const perPage = 2;
+  const pageCount = Math.max(1, Math.ceil(total / perPage));
+  const [[page, direction], setPage] = useState<[number, number]>([0, 1]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsTabletOrDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  function rearrangeCards() {
+    setOrdered((prev) => {
+      if (prev.length < 2) return prev;
+      const next = [...prev];
+      const first = next.shift()!;
+      next.push(first);
+      if (next.length >= 4) {
+        [next[0], next[3]] = [next[3], next[0]];
+      }
+      if (next.length >= 6) {
+        [next[1], next[4]] = [next[4], next[1]];
+      }
+      return next;
+    });
+  }
+
+  // On tablet & desktop, automatically rearrange card positions every ~20s
+  // useEffect(() => {
+  //   if (!isTabletOrDesktop || reduced || total < 2) return;
+  //   const interval = setInterval(rearrangeCards, 20000);
+  //   return () => clearInterval(interval);
+  // }, [isTabletOrDesktop, reduced, total]);
+
+  useEffect(() => {
+    if (isTabletOrDesktop || paused || reduced || pageCount <= 1) return;
+    const timer = setInterval(() => {
+      setPage(([curr]) => [(curr + 1) % pageCount, 1]);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [isTabletOrDesktop, paused, reduced, pageCount]);
+
+  function paginate(delta: number) {
+    setPage(([curr]) => [(curr + delta + pageCount) % pageCount, delta]);
+  }
+
+  function goToPage(target: number) {
+    setPage(([curr]) => [target, target >= curr ? 1 : -1]);
+  }
+
+  const startIndex = page * perPage;
+  const mobileVisible = baseList
+    .map((item, index) => ({ ...item, originalIndex: index }))
+    .slice(startIndex, startIndex + perPage);
+
+  const renderCard = (t: (typeof ordered)[number], useLayout: boolean) => (
+    <motion.figure
+      key={t.name}
+      layout={useLayout && !reduced}
+      transition={{
+        layout: { type: "spring", stiffness: 210, damping: 25, mass: 0.9 },
+      }}
+      whileHover={
+        reduced
+          ? undefined
+          : {
+              y: -6,
+              scale: 1.01,
+              transition: { type: "spring", stiffness: 260, damping: 24 },
+            }
+      }
+      className="group flex h-full flex-col justify-between rounded-[2rem] bg-white p-7 sm:p-9 shadow-soft"
+    >
+      {/* Top Row: Bold Quote Mark + Pull-Quote & Stars */}
+      <div className="grid grid-cols-[auto_1fr] items-start gap-6 sm:gap-10">
+        <svg
+          viewBox="0 0 44 34"
+          fill="currentColor"
+          aria-hidden="true"
+          className="mt-1 h-7 w-9 shrink-0 text-[#111111] transition-transform duration-500 ease-out group-hover:scale-105 sm:h-8 sm:w-10"
+        >
+          <path d="M0 34V18.8C0 8.1 5.6 2 16.8 0l2.1 5.2C12.3 6.8 9.2 10.6 8.9 16.5H17V34H0zm25 0V18.8C25 8.1 30.6 2 41.8 0l2.1 5.2C37.3 6.8 34.2 10.6 33.9 16.5H42V34H25z" />
+        </svg>
+
+        <div>
+          <blockquote className="text-lg leading-[1.35] font-medium tracking-tight text-[#161616] sm:text-xl md:text-[1.35rem]">
+            {t.text}
+          </blockquote>
+          <div className="mt-4 flex gap-1 text-accent" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="size-3.5 fill-current" />
+            ))}
+          </div>
+        </div>
       </div>
-      <ScrollReveal direction="up" distance={14} delay={0.15}>
-        <p className="mt-8 text-xs text-muted-foreground">
+
+      {/* Bottom Row: Client Details (No Avatar) on Left, Index on Right */}
+      <div className="mt-12 flex items-end justify-between gap-6 sm:mt-16">
+        <figcaption className="min-w-0">
+          <p className="truncate text-sm font-semibold text-[#161616]">{t.name}, Bark</p>
+          <p className="mt-1 text-[10.5px] font-medium tracking-[0.08em] text-[#7a7a7a] uppercase">
+            Verified Client
+          </p>
+          <p className="text-[10.5px] font-medium tracking-[0.08em] text-[#7a7a7a] uppercase">
+            {t.date}
+          </p>
+        </figcaption>
+
+        <span className="shrink-0 text-[11px] font-medium tracking-wider text-[#9a9a9a]">
+          {t.originalIndex + 1}/{total}
+        </span>
+      </div>
+    </motion.figure>
+  );
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {/* Tablet & Desktop: Live Rearranging 2-Column Grid */}
+      <div className="hidden gap-6 md:grid md:grid-cols-2 lg:gap-8">
+        {ordered.map((t) => renderCard(t, true))}
+      </div>
+
+      {/* Mobile: 2-Card Slide Carousel */}
+      <div className="overflow-hidden py-3 -my-3 md:hidden">
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <motion.div
+            key={page}
+            custom={direction}
+            variants={reduced ? undefined : reviewCarouselVariants}
+            initial={reduced ? { opacity: 0 } : "enter"}
+            animate={reduced ? { opacity: 1 } : "center"}
+            exit={reduced ? { opacity: 0 } : "exit"}
+            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            className="grid gap-6"
+          >
+            {mobileVisible.map((t) => renderCard(t, false))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-muted-foreground">
           These reviews are from customers of Polished by Evestair&apos;s UK operations, published on Bark.
         </p>
-      </ScrollReveal>
+
+        {pageCount > 1 && (
+          <div className="flex items-center gap-4 md:hidden">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Review pages">
+              {Array.from({ length: pageCount }).map((_, i) => {
+                const active = i === page;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Show reviews page ${i + 1}`}
+                    onClick={() => goToPage(i)}
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                      active ? "w-7 bg-primary" : "w-2 bg-primary/20 hover:bg-primary/45"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => paginate(-1)}
+                aria-label="Previous reviews"
+                className="grid size-10 cursor-pointer place-items-center rounded-full bg-white text-primary shadow-soft transition-transform hover:scale-105 active:scale-95"
+              >
+                <ArrowLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => paginate(1)}
+                aria-label="Next reviews"
+                className="grid size-10 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground shadow-soft transition-transform hover:scale-105 active:scale-95"
+              >
+                <ArrowRight className="size-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

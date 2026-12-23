@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Instagram } from "lucide-react";
+import { FacebookIcon } from "@/components/icons/FacebookIcon";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { contact, whatsappLink } from "@/lib/site";
 import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/motion/primitives";
 
@@ -38,7 +41,7 @@ export function SiteFooter() {
               href="/"
               className="inline-block text-xl font-semibold tracking-tight text-primary transition-opacity hover:opacity-80"
             >
-              <img src="/images/evestar-logo.png" className="h-8.5 md:h-14 w-auto object-contain rounded-full"  width="200" alt="Evestar logo"/>
+              <img src="/images/evestar-logo.png" className="h-8.5 md:h-14 w-auto object-contain rounded-full" width="200" alt="Evestar logo" />
             </Link>
           </StaggerItem>
 
@@ -71,15 +74,16 @@ export function SiteFooter() {
 
             <StaggerItem>
               <p className="text-[13.5px] md:text-base font-medium text-primary">Connect</p>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-3 space-y-2">
                 <li>
                   <a
                     href={contact.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className={linkClass}
+                    className={`${linkClass} inline-flex items-center gap-2`}
                   >
-                    Instagram
+                    <Instagram className="size-4.5 shrink-0" />
+                    <span>Instagram</span>
                   </a>
                 </li>
                 <li>
@@ -87,9 +91,10 @@ export function SiteFooter() {
                     href={contact.facebook}
                     target="_blank"
                     rel="noreferrer"
-                    className={linkClass}
+                    className={`${linkClass} inline-flex items-center gap-2`}
                   >
-                    Facebook
+                    <FacebookIcon className="size-4.5 shrink-0" />
+                    <span>Facebook</span>
                   </a>
                 </li>
                 <li>
@@ -97,9 +102,10 @@ export function SiteFooter() {
                     href={whatsappLink()}
                     target="_blank"
                     rel="noreferrer"
-                    className={linkClass}
+                    className={`${linkClass} inline-flex items-center gap-2`}
                   >
-                    WhatsApp
+                    <WhatsAppIcon className="size-4.5 shrink-0" />
+                    <span>WhatsApp</span>
                   </a>
                 </li>
               </ul>
@@ -145,15 +151,21 @@ export function SiteFooter() {
           </ScrollReveal>
         </div>
 
-        {/* Monumental Cropped Bottom Wordmark */}
+        {/* Monumental Dotted Bottom Wordmark */}
         <div
           aria-hidden="true"
           className="pointer-events-none relative select-none overflow-hidden pt-3"
         >
-          <p className="translate-y-[0%] text-center font-sans text-[clamp(4.25rem,21vw,17.25rem)] leading-[0.84] font-bold tracking-[-0.055em] text-black [mask-image:linear-gradient(to_bottom,black_22%,rgba(0,0,0,0.65)_58%,transparent_98%)]">
+          <p
+            style={{
+              backgroundImage: "radial-gradient(circle, #000000 2.4px, transparent 2.45px)",
+              backgroundSize: "8px 8px",
+              backgroundPosition: "center",
+            }}
+            className="translate-y-[0%] bg-clip-text text-center font-sans text-[clamp(4.25rem,21vw,17.25rem)] leading-[0.84] font-bold tracking-[-0.055em] text-transparent"
+          >
             Evestar
           </p>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-white via-white/65 to-transparent" />
         </div>
       </div>
     </footer>

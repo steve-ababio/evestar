@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Differentiators, FinalCta, PageIntro, Steps } from "@/components/site/blocks";
 import { ScrollReveal, SplitTextReveal } from "@/components/motion/primitives";
+import { BeforeAfterShowcase } from "@/components/site/BeforeAfterShowcase";
 
 export const metadata: Metadata = {
   title: "Why Choose Us",
@@ -53,6 +54,7 @@ export default function WhyChooseUsPage() {
           </div>
         </div>
       </section>
+      <BeforeAfterShowcase defaultShowAll />
       <FinalCta />
     </>
   );

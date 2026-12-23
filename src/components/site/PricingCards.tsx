@@ -1,23 +1,49 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_OUT_EXPO, ScrollReveal, SplitTextReveal } from "@/components/motion/primitives";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { pricingCategories, pricingFaqs } from "@/lib/site";
+import { pricingCategories, pricingFaqs, whatsappLink } from "@/lib/site";
+import {
+  getPreferenceCookie,
+  PREF_COOKIES,
+  setPreferenceCookie,
+} from "@/lib/cookies";
 
 export function PricingCards() {
   const [activeCategory, setActiveCategory] = useState(pricingCategories[0].id);
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [isRecurring, setIsRecurring] = useState(true);
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const savedCategory = getPreferenceCookie(PREF_COOKIES.pricingCategory);
+    if (savedCategory && pricingCategories.some((c) => c.id === savedCategory)) {
+      setActiveCategory(savedCategory);
+    }
+    const savedBilling = getPreferenceCookie(PREF_COOKIES.billing);
+    if (savedBilling === "one-off") setIsRecurring(false);
+    if (savedBilling === "recurring") setIsRecurring(true);
+  }, []);
+
+  function handleCategoryChange(id: string) {
+    setActiveCategory(id);
+    setPreferenceCookie(PREF_COOKIES.pricingCategory, id);
+  }
+
+  function handleBillingToggle() {
+    const next = !isRecurring;
+    setIsRecurring(next);
+    setPreferenceCookie(PREF_COOKIES.billing, next ? "recurring" : "one-off");
+  }
 
   const currentCategory =
     pricingCategories.find((c) => c.id === activeCategory) ||
@@ -42,7 +68,7 @@ export function PricingCards() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => handleCategoryChange(cat.id)}
                   onMouseEnter={() => setHoveredCategory(cat.id)}
                   onMouseLeave={() => setHoveredCategory(null)}
                   className={`relative shrink-0 whitespace-nowrap pb-3.5 pt-1 text-xs sm:text-sm md:text-base font-medium transition-colors cursor-pointer ${
@@ -117,7 +143,7 @@ export function PricingCards() {
                   type="button"
                   role="switch"
                   aria-checked={isRecurring}
-                  onClick={() => setIsRecurring(!isRecurring)}
+                  onClick={handleBillingToggle}
                   className="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span
@@ -215,16 +241,27 @@ export function PricingCards() {
 
                       {/* CTA Button */}
                       <div className="mt-12">
-                        <Link
-                          href={tier.ctaHref}
-                          className={`inline-flex w-full items-center justify-center rounded-full py-3 text-sm font-semibold transition-all ${
+                        <a
+                          href={whatsappLink(
+                            [
+                              "Hello Polished by Evestair Ghana, I'd like to book this plan:",
+                              `Category: ${currentCategory.label}`,
+                              `Plan: ${tier.name}`,
+                              `Billing: ${isRecurring ? "Recurring Plan (Save 20%)" : "One-Off Visit"}`,
+                              `Price: ${price}${tier.period}`,
+                            ].join("\n"),
+                          )}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-all ${
                             isDark
                               ? "bg-mint text-primary shadow-sm hover:bg-mint/90"
                               : "border border-border/90 bg-white text-primary hover:bg-muted/70"
                           }`}
                         >
+                          <WhatsAppIcon className="size-4" />
                           {tier.ctaText}
-                        </Link>
+                        </a>
                       </div>
                     </div>
 

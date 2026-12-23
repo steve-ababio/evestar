@@ -22,6 +22,7 @@ import { contact, images, services, testimonials } from "@/lib/site";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { ServiceProcessSection } from "@/components/site/ServiceTimeline";
 import { AccraServiceMap } from "@/components/site/AccraServiceMap";
+import { BeforeAfterShowcase } from "@/components/site/BeforeAfterShowcase";
 import {
   CountUpMetric,
   EASE_OUT_EXPO,
@@ -425,6 +426,9 @@ export function HomeContent() {
 
       {/* Our service, step by step */}
       <ServiceProcessSection />
+
+      {/* Before & After Transformations */}
+      <BeforeAfterShowcase />
 
       {/* Testimonials */}
       <section className="container-page">
