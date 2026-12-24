@@ -59,7 +59,9 @@ const faqs: [string, string][] = [
   ],
 ];
 
-const HERO_HEADLINE = "Sparkling Residential & Commercial Cleaning in Accra";
+const HERO_HEADLINE_LEAD = "Sparkling Residential ";
+const HERO_HEADLINE_MINT = "& Commercial Cleaning in Accra";
+const HERO_HEADLINE = `${HERO_HEADLINE_LEAD}${HERO_HEADLINE_MINT}`;
 
 export function HomeContent() {
   const reduced = useReducedMotion();
@@ -185,7 +187,12 @@ export function HomeContent() {
                   {HERO_HEADLINE}
                 </span>
                 <span aria-hidden="true" className="absolute inset-0">
-                  {HERO_HEADLINE.slice(0, typedCount)}
+                  {HERO_HEADLINE_LEAD.slice(0, Math.min(typedCount, HERO_HEADLINE_LEAD.length))}
+                  {typedCount > HERO_HEADLINE_LEAD.length && (
+                    <span className="text-mint">
+                      {HERO_HEADLINE_MINT.slice(0, typedCount - HERO_HEADLINE_LEAD.length)}
+                    </span>
+                  )}
                   {!reduced && (
                     <motion.span
                       animate={{ opacity: typingDone ? [1, 0, 1, 0] : [1, 0] }}
@@ -208,6 +215,16 @@ export function HomeContent() {
                 From homes and offices to construction sites, events and vehicles — professional cleaning with
                 attention to every detail.
               </motion.p>
+              {/* <motion.p
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.45, ease: EASE_OUT_EXPO }}
+                className="mt-3 sm:mt-4"
+              >
+                <strong className="inline-block rounded-full py-1 text-sm font-semibold tracking-tight text-mint shadow-soft sm:py-1.5 sm:text-base md:text-lg">
+                  A sparkling touch you can trust.
+                </strong>
+              </motion.p> */}
               <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
                 <Button asChild variant="mint" size="xl" className="w-full sm:w-auto">
                   <Link href="/quote">Free Quote</Link>
@@ -337,7 +354,7 @@ export function HomeContent() {
               <p className="mt-5 text-muted-foreground">
                 Polished by Evestar is a UK-founded cleaning brand, now bringing the same consistent standards to
                 residential, commercial, industrial and event clients across Accra —{" "}
-                <span className="font-medium text-primary">a sparkling touch you can trust.</span>
+                <strong className="font-semibold text-primary">a sparkling touch you can trust.</strong>
               </p>
             </ScrollReveal>
             <StaggerGroup as="ul" stagger={0.1} delay={0.2} className="mt-6 space-y-3 text-sm text-foreground">

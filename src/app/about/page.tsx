@@ -71,7 +71,13 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About us"
         title="UK-founded. Now serving Accra."
-        text="Consistent, supervisor-checked cleaning and mobile vehicle care for homes, businesses, events, and sites across Accra."
+        text={
+          <>
+            Consistent, supervisor-checked cleaning and mobile vehicle care for homes, businesses,
+            events, and sites across Accra —{" "}
+            <strong className="font-semibold text-primary">a sparkling touch you can trust.</strong>
+          </>
+        }
         showGrid
       />
 
@@ -99,7 +105,7 @@ export default function AboutPage() {
                   reliability, consistency, hygiene, and attention to detail. Our trained and supervised team
                   uses commercial-grade products, professional equipment, and structured service checklists to
                   complete every assignment to a high standard — delivering{" "}
-                  <span className="font-medium text-primary">a sparkling touch you can trust.</span>
+                  <strong className="font-semibold text-primary">a sparkling touch you can trust.</strong>
                 </p>
               </ScrollReveal>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Star, Search, FileText, BrushCleaning, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -24,7 +24,7 @@ export function PageIntro({
 }: {
   eyebrow: string;
   title: string;
-  text?: string;
+  text?: ReactNode;
   showGrid?: boolean;
 }) {
   const reduced = useReducedMotion();
