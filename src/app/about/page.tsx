@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "A UK-founded cleaning brand bringing consistent, professional standards to homes and businesses across Accra.",
   openGraph: {
-    title: "About Us — Polished by Evestair Ghana",
+    title: "About Us — Polished by Evestar Ghana",
     description:
       "A UK-founded cleaning brand bringing consistent, professional standards to homes and businesses across Accra.",
     type: "website",
@@ -90,7 +90,7 @@ export default function AboutPage() {
               />
               <ScrollReveal direction="up" distance={16} delay={0.1}>
                 <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                  Polished by Evestair is a professional cleaning brand operating in the United Kingdom and
+                  Polished by Evestar is a professional cleaning brand operating in the United Kingdom and
                   Ghana. Our Ghana team provides cleaning and mobile vehicle care for residential, commercial,
                   industrial, and event customers across Accra.
                 </p>
@@ -122,7 +122,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <ParallaxImage
                 src={images.interior}
-                alt="Freshly cleaned living space in Accra by Polished by Evestair"
+                alt="Freshly cleaned living space in Accra by Polished by Evestar"
                 width={1600}
                 height={1104}
                 intensity={32}

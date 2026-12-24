@@ -32,7 +32,7 @@ export async function generateMetadata({
     title,
     description: desc,
     openGraph: {
-      title: `${s.title} in Accra — Polished by Evestair Ghana`,
+      title: `${s.title} in Accra — Polished by Evestar Ghana`,
       description: desc,
       type: "website",
     },

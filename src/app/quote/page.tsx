@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Request a tailored cleaning quotation in Accra — homes, offices, events, vehicles and heavy machinery.",
   openGraph: {
-    title: "Request a Quote — Polished by Evestair Ghana",
+    title: "Request a Quote — Polished by Evestar Ghana",
     description:
       "Request a tailored cleaning quotation in Accra — homes, offices, events, vehicles and heavy machinery.",
     type: "website",

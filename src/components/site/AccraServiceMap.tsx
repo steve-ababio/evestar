@@ -22,7 +22,7 @@ import {
 import { ScrollReveal, SplitTextReveal } from "@/components/motion/primitives";
 
 const MAIN_OFFICE = {
-  name: "Polished by Evestair — Main Office",
+  name: "Polished by Evestar — Main Office",
   address: "Walnut Street, East Legon",
   city: "Accra, Ghana",
   coords: [-0.151779, 5.638803] as [number, number], // [lng, lat]
@@ -142,7 +142,7 @@ export function AccraServiceMap({
     // Add architectural callout pin immediately so it's always visible
     const pin = document.createElement("button");
     pin.type = "button";
-    pin.setAttribute("aria-label", "Polished by Evestair Main Office — Walnut Street, East Legon");
+    pin.setAttribute("aria-label", "Polished by Evestar Main Office — Walnut Street, East Legon");
     pin.className = "cursor-pointer focus:outline-none";
     pin.innerHTML = `
       <div class="flex flex-col items-start rounded-md bg-[#0f172a] px-3 py-2 text-left text-white shadow-xl transition-transform duration-300 hover:scale-105">
@@ -441,9 +441,8 @@ export function AccraServiceMap({
             type="button"
             onClick={handleToggle3D}
             title={is3D ? "Switch to 2D top-down" : "Switch to 3D perspective"}
-            className={`flex h-8 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors ${
-              is3D ? "bg-primary text-primary-foreground" : "text-primary hover:bg-muted"
-            }`}
+            className={`flex h-8 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors ${is3D ? "bg-primary text-primary-foreground" : "text-primary hover:bg-muted"
+              }`}
           >
             <Layers className="size-3.5" />
             {is3D ? "3D" : "2D"}
@@ -471,9 +470,8 @@ export function AccraServiceMap({
             onClick={() => setIsOrbiting((v) => !v)}
             title={isOrbiting ? "Stop 3D orbit" : "Auto-orbit 3D view"}
             aria-label={isOrbiting ? "Stop 3D orbit" : "Auto-orbit 3D view"}
-            className={`grid size-8 cursor-pointer place-items-center rounded-md transition-colors ${
-              isOrbiting ? "bg-accent text-accent-foreground" : "text-primary hover:bg-muted"
-            }`}
+            className={`grid size-8 cursor-pointer place-items-center rounded-md transition-colors ${isOrbiting ? "bg-accent text-accent-foreground" : "text-primary hover:bg-muted"
+              }`}
           >
             <Orbit className="size-4" />
           </button>

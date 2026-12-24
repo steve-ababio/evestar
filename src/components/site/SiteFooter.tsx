@@ -147,7 +147,7 @@ export function SiteFooter() {
               © Copyright {new Date().getFullYear()}.{" "}
               <span className="font-semibold text-primary">Polished</span> All Rights Reserved.
             </p>
-            <p>Polished by Evestair · {contact.location}</p>
+            <p>Polished by Evestar · {contact.location}</p>
           </ScrollReveal>
         </div>
 

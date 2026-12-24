@@ -3,10 +3,10 @@ import { FinalCta, PageIntro, TestimonialGrid } from "@/components/site/blocks";
 
 export const metadata: Metadata = {
   title: "Customer Reviews",
-  description: "Five-star reviews from customers of Polished by Evestair's UK operations on Bark.",
+  description: "Five-star reviews from customers of Polished by Evestar's UK operations on Bark.",
   openGraph: {
-    title: "Customer Reviews — Polished by Evestair",
-    description: "Five-star reviews from customers of Polished by Evestair's UK operations on Bark.",
+    title: "Customer Reviews — Polished by Evestar",
+    description: "Five-star reviews from customers of Polished by Evestar's UK operations on Bark.",
     type: "website",
   },
   twitter: {

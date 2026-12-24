@@ -85,7 +85,7 @@ export function QuoteForm({
     setErrors({});
     const d = result.data;
     const msg = [
-      "New quote request — Polished by Evestair Ghana",
+      "New quote request — Polished by Evestar Ghana",
       `Service: ${selected?.title}`,
       `Name: ${d.name}`,
       `Phone: ${d.phone}`,
@@ -194,7 +194,7 @@ export function QuoteForm({
       <div className="md:col-span-2">
         <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
           <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-0.5" />
-          I agree to be contacted by Polished by Evestair Ghana about this enquiry.
+          I agree to be contacted by Polished by Evestar Ghana about this enquiry.
         </label>
         {err("consent")}
       </div>

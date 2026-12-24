@@ -21,13 +21,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Polished by Evestair Ghana — Cleaning Services in Accra",
-    template: "%s | Polished by Evestair Ghana",
+    default: "Polished by Evestar Ghana — Cleaning Services in Accra",
+    template: "%s | Polished by Evestar Ghana",
   },
   description: "Professional cleaning and mobile vehicle care in Accra. A sparkling touch you can trust.",
-  authors: [{ name: "Polished by Evestair Ghana" }],
+  authors: [{ name: "Polished by Evestar Ghana" }],
   openGraph: {
-    title: "Polished by Evestair Ghana",
+    title: "Polished by Evestar Ghana",
     description: "Professional cleaning and mobile vehicle care in Accra.",
     type: "website",
   },

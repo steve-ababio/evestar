@@ -54,7 +54,7 @@ export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: str
         <div className="relative hidden min-h-[42rem] overflow-hidden rounded-[1.5rem] bg-primary lg:block">
           <img
             src={panelImage}
-            alt={selectedService ? selectedService.title : "Spotless interior cleaned by Polished by Evestair Ghana"}
+            alt={selectedService ? selectedService.title : "Spotless interior cleaned by Polished by Evestar Ghana"}
             className="absolute inset-0 h-full w-full object-cover transition-all duration-500"
           />
           <div
@@ -131,7 +131,7 @@ export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: str
         <div className="flex flex-col justify-center px-2 py-4 sm:px-5 sm:py-6 lg:py-8 lg:pr-8 lg:pl-0">
           <img
             src="/images/evestar-logo.png"
-            alt="Polished by Evestair"
+            alt="Polished by Evestar"
             className="h-8 w-auto self-start object-contain"
           />
           <h2 className="mt-6 text-3xl leading-[1.14] tracking-tight text-primary sm:text-[2.15rem]">

@@ -53,9 +53,9 @@ export function Logo() {
     >
       <Link
         href="/"
-        aria-label="Polished by Evestair Ghana home"
+        aria-label="Polished by Evestar Ghana home"
       >
-        <img src="/images/evestar-logo.png" className="h-7 md:h-8.5 w-auto object-contain rounded-full" height="34" width="150" alt="Evestar logo"/>
+        <img src="/images/evestar-logo.png" className="h-7 md:h-8.5 w-auto object-contain rounded-full" height="34" width="150" alt="Evestar logo" />
       </Link>
     </motion.div>
   );
@@ -130,11 +130,10 @@ export function SiteHeader() {
           initial={reduced ? { opacity: 0 } : { y: -28, opacity: 0, scale: 0.92 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-          className={`pointer-events-auto relative flex w-full items-center justify-between gap-2 rounded-full bg-white p-1.5 text-primary backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 lg:w-[54rem] xl:w-[56rem] lg:justify-between lg:gap-1.5 lg:px-4 lg:py-2.5 ${
-            scrolled
+          className={`pointer-events-auto relative flex w-full items-center justify-between gap-2 rounded-full bg-white p-1.5 text-primary backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 lg:w-[54rem] xl:w-[56rem] lg:justify-between lg:gap-1.5 lg:px-4 lg:py-2.5 ${scrolled
               ? "shadow-[inset_0_1px_0_rgba(255,255,255,0.9),10px_18px_44px_-10px_oklch(0.24_0.055_258/0.18)]"
               : "shadow-[inset_0_1px_0_rgba(255,255,255,0.9),10px_12px_36px_-10px_oklch(0.24_0.055_258/0.12)]"
-          }`}
+            }`}
         >
           <div className="flex shrink-0 items-center gap-2">
             <Logo />
@@ -149,13 +148,12 @@ export function SiteHeader() {
               href="/"
               onMouseEnter={() => setHoveredHref("/")}
               onFocus={() => setHoveredHref("/")}
-              className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${
-                pathname === "/"
+              className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${pathname === "/"
                   ? "text-accent font-semibold"
                   : hoveredHref === "/"
-                  ? "text-primary font-medium"
-                  : "text-primary/70 hover:text-primary font-medium"
-              }`}
+                    ? "text-primary font-medium"
+                    : "text-primary/70 hover:text-primary font-medium"
+                }`}
             >
               {hoveredHref === "/" && (
                 <motion.span
@@ -194,13 +192,12 @@ export function SiteHeader() {
               <Link
                 href="/services"
                 onClick={closeServicesImmediately}
-                className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${
-                  isServicesActive
+                className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${isServicesActive
                     ? "text-accent font-semibold"
                     : hoveredHref === "/services" || servicesOpen
-                    ? "text-primary font-medium"
-                    : "text-primary/70 hover:text-primary font-medium"
-                }`}
+                      ? "text-primary font-medium"
+                      : "text-primary/70 hover:text-primary font-medium"
+                  }`}
               >
                 {hoveredHref === "/services" && (
                   <motion.span
@@ -235,13 +232,12 @@ export function SiteHeader() {
                   href={n.href}
                   onMouseEnter={() => setHoveredHref(n.href)}
                   onFocus={() => setHoveredHref(n.href)}
-                  className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${
-                    isActive
+                  className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${isActive
                       ? "text-accent font-semibold"
                       : isHovered
-                      ? "text-primary font-medium"
-                      : "text-primary/70 hover:text-primary font-medium"
-                  }`}
+                        ? "text-primary font-medium"
+                        : "text-primary/70 hover:text-primary font-medium"
+                    }`}
                 >
                   {isHovered && (
                     <motion.span
@@ -340,28 +336,25 @@ export function SiteHeader() {
                         onMouseEnter={() => setActiveCardSlug(item.slug)}
                         onFocus={() => setActiveCardSlug(item.slug)}
                         onClick={closeServicesImmediately}
-                        className={`group relative flex h-[10.5rem] flex-col justify-between overflow-hidden rounded-xl p-4 transition-colors duration-200 ${
-                          isFeatured
+                        className={`group relative flex h-[10.5rem] flex-col justify-between overflow-hidden rounded-xl p-4 transition-colors duration-200 ${isFeatured
                             ? "bg-primary text-primary-foreground shadow-md"
                             : "bg-white/95 text-primary shadow-[0_2px_10px_-4px_oklch(0.24_0.055_258/0.1)]"
-                        }`}
+                          }`}
                       >
                         <div className="relative z-10 pr-2">
                           <h3 className="text-[0.95rem] leading-snug font-semibold tracking-tight">{item.title}</h3>
                           <p
-                            className={`mt-1 line-clamp-2 text-[11px] leading-relaxed ${
-                              isFeatured ? "text-primary-foreground/75" : "text-muted-foreground"
-                            }`}
+                            className={`mt-1 line-clamp-2 text-[11px] leading-relaxed ${isFeatured ? "text-primary-foreground/75" : "text-muted-foreground"
+                              }`}
                           >
                             {item.tagline}
                           </p>
                           {item.badge && (
                             <span
-                              className={`mt-2 inline-flex w-fit rounded-md px-2.5 py-0.5 text-[10px] font-medium ${
-                                isFeatured
+                              className={`mt-2 inline-flex w-fit rounded-md px-2.5 py-0.5 text-[10px] font-medium ${isFeatured
                                   ? "bg-mint text-primary"
                                   : "bg-primary text-primary-foreground"
-                              }`}
+                                }`}
                             >
                               {item.badge}
                             </span>
@@ -427,11 +420,10 @@ export function SiteHeader() {
                       <Link
                         href={n.href}
                         onClick={() => setOpen(false)}
-                        className={`inline-block rounded-full px-5 py-2 text-2xl tracking-tight transition-colors ${
-                          isActive
+                        className={`inline-block rounded-full px-5 py-2 text-2xl tracking-tight transition-colors ${isActive
                             ? "font-semibold text-accent"
                             : "font-medium text-primary hover:text-accent"
-                        }`}
+                          }`}
                       >
                         {n.label}
                       </Link>

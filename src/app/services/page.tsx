@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Post-construction, commercial, event, carpet, sofa, window, vehicle and heavy machinery cleaning plus supplies in Accra.",
   openGraph: {
-    title: "Cleaning Services in Accra — Polished by Evestair Ghana",
+    title: "Cleaning Services in Accra — Polished by Evestar Ghana",
     description:
       "Post-construction, commercial, event, carpet, sofa, window, vehicle and heavy machinery cleaning plus supplies in Accra.",
     type: "website",

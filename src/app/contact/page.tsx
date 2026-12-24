@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description:
     "Call or WhatsApp +233 594 775 550, email us or send an enquiry for cleaning services in Accra.",
   openGraph: {
-    title: "Contact Us — Polished by Evestair Ghana",
+    title: "Contact Us — Polished by Evestar Ghana",
     description:
       "Call or WhatsApp +233 594 775 550, email us or send an enquiry for cleaning services in Accra.",
     type: "website",
@@ -235,7 +235,7 @@ export default function ContactPage() {
               <div className="relative min-h-[22rem] flex-1 overflow-hidden rounded-3xl">
                 <ParallaxImage
                   src={images.interior}
-                  alt="Freshly cleaned space in Accra by Polished by Evestair"
+                  alt="Freshly cleaned space in Accra by Polished by Evestar"
                   width={1600}
                   height={1104}
                   intensity={34}
@@ -246,7 +246,7 @@ export default function ContactPage() {
                 </span>
                 <a
                   href={whatsappLink(
-                    "Hello Polished by Evestair Ghana, I'd like to discuss a commercial or recurring contract.",
+                    "Hello Polished by Evestar Ghana, I'd like to discuss a commercial or recurring contract.",
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -302,9 +302,9 @@ export default function ContactPage() {
         </div>
       </section>
       <AccraServiceMap
-          eyebrow="Visit Us"
-          title="Our Office Location in Accra"
-          subtitle="Find our office location in Accra using the interactive 3D map. Explore our location and get directions to visit us."
+        eyebrow="Visit Us"
+        title="Our Office Location in Accra"
+        subtitle="Find our office location in Accra using the interactive 3D map. Explore our location and get directions to visit us."
       />
       {/* Band 5A: Centered FAQ Accordion */}
       <section className="container-page py-12 md:py-16">
@@ -321,9 +321,9 @@ export default function ContactPage() {
             Common questions about bookings, equipment, and service coverage across Accra.
           </p>
         </ScrollReveal>
-          {/* Band 6: Interactive 3D Accra Service Area Map */}
+        {/* Band 6: Interactive 3D Accra Service Area Map */}
         <Accordion type="single" collapsible className="mx-auto mt-10 max-w-3xl">
-          
+
           {contactFaqs.map(({ icon: Icon, q, a }) => (
             <AccordionItem
               key={q}
@@ -343,7 +343,7 @@ export default function ContactPage() {
         </Accordion>
       </section>
 
-      
+
 
       {/* Band 5B: Vibrant Mint Full-Width CTA Banner */}
       <section className="container-page pt-6 pb-20">
@@ -376,7 +376,7 @@ export default function ContactPage() {
             <Button asChild variant="premium" className="shrink-0">
               <a
                 href={whatsappLink(
-                  "Hello Polished by Evestair Ghana, I'd like to enquire about your services.",
+                  "Hello Polished by Evestar Ghana, I'd like to enquire about your services.",
                 )}
                 target="_blank"
                 rel="noreferrer"

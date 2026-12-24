@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "UK-inspired standards, trained teams, professional equipment, tailored plans, quality checks and flexible service in Accra.",
   openGraph: {
-    title: "Why Choose Us — Polished by Evestair Ghana",
+    title: "Why Choose Us — Polished by Evestar Ghana",
     description:
       "UK-inspired standards, trained teams, professional equipment, tailored plans, quality checks and flexible service in Accra.",
     type: "website",

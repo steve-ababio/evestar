@@ -18,11 +18,12 @@ import {
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { contact, images, services, testimonials } from "@/lib/site";
+import { contact, images, services } from "@/lib/site";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { ServiceProcessSection } from "@/components/site/ServiceTimeline";
 import { AccraServiceMap } from "@/components/site/AccraServiceMap";
 import { BeforeAfterShowcase } from "@/components/site/BeforeAfterShowcase";
+import { TestimonialGrid } from "@/components/site/blocks";
 import {
   CountUpMetric,
   EASE_OUT_EXPO,
@@ -161,7 +162,7 @@ export function HomeContent() {
           >
             <motion.img
               src={images.hero}
-              alt="A Polished by Evestair cleaner wiping glass in a bright office"
+              alt="A Polished by Evestar cleaner wiping glass in a bright office"
               width={1200}
               height={912}
               style={reduced ? undefined : { y: heroImgY, scale: heroImgScale }}
@@ -257,14 +258,14 @@ export function HomeContent() {
             transition={{ duration: 0.6, delay: 0.55, ease: EASE_OUT_EXPO }}
             className="absolute right-6 bottom-6 z-20 hidden items-center gap-3.5 rounded-2xl border border-white/40 bg-white/92 px-4 py-2.5 shadow-soft backdrop-blur-md md:flex"
           > */}
-            {/* <img
+          {/* <img
               src="/images/robot-cleaner.svg"
               alt="Animated robot cleaner sweeping dust"
               width={84}
               height={60}
               className="h-14 w-20 shrink-0 object-contain"
             /> */}
-            {/* <div className="pr-1">
+          {/* <div className="pr-1">
               <div className="flex items-center gap-1.5">
                 <span className="relative flex size-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -362,7 +363,7 @@ export function HomeContent() {
             />
             <ScrollReveal direction="up" distance={22} delay={0.12}>
               <p className="mt-5 text-muted-foreground">
-                Polished by Evestair is a UK-founded cleaning brand, now bringing the same consistent standards to
+                Polished by Evestar is a UK-founded cleaning brand, now bringing the same consistent standards to
                 residential, commercial, industrial and event clients across Accra.
               </p>
             </ScrollReveal>
@@ -518,22 +519,8 @@ export function HomeContent() {
               className="mx-auto mt-3 max-w-lg text-4xl leading-tight text-primary"
             />
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {testimonials.slice(0, 2).map((t) => (
-              <figure key={t.name} className="h-full rounded-3xl bg-card p-8 shadow-soft">
-                <span className="text-5xl leading-none text-accent">“</span>
-                <blockquote className="mt-2 text-lg text-foreground">{t.text}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-full bg-mint font-semibold text-primary">
-                    {t.name[0]}
-                  </span>
-                  <span className="text-sm">
-                    <span className="block font-semibold text-primary">{t.name}</span>
-                    <span className="text-muted-foreground">{t.date} · Bark, UK</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-10">
+            <TestimonialGrid limit={2} />
           </div>
           <ScrollReveal direction="up" distance={14} delay={0.18} className="mt-8 text-center">
             <Link
@@ -587,39 +574,15 @@ export function HomeContent() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-mint/35 via-mint/10 to-transparent"
               />
 
-              {/* Robot gliding back and forth smoothly across the full card */}
-              <div className="pointer-events-none absolute inset-x-4 bottom-1 z-10 h-20">
-                <motion.div
-                  aria-hidden="true"
-                  initial={false}
-                  animate={
-                    reduced
-                      ? { left: "100%", x: "-100%" }
-                      : {
-                          left: ["0%", "100%"],
-                          x: ["0%", "-100%"],
-                        }
-                  }
-                  transition={
-                    reduced
-                      ? undefined
-                      : {
-                          duration: 6,
-                          repeat: Infinity,
-                          repeatType: "mirror",
-                          ease: "easeInOut",
-                        }
-                  }
-                  className="absolute bottom-0 w-28"
-                >
-                  <img
-                    src="/images/robot-cleaner.svg"
-                    alt="Animated robot cleaner sweeping across the floor"
-                    width={112}
-                    height={81}
-                    className="h-20 w-28 object-contain"
-                  />
-                </motion.div>
+              {/* Robot cleaner positioned neatly on the right (built-in SVG sweep) */}
+              <div className="pointer-events-none absolute right-5 bottom-2 z-10">
+                <img
+                  src="/images/robot-cleaner.svg"
+                  alt="Animated robot cleaner sweeping dust"
+                  width={112}
+                  height={81}
+                  className="h-20 w-28 object-contain"
+                />
               </div>
             </div>
           </div>

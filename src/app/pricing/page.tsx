@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Transparent, flexible cleaning plans for homes, offices, vehicles, and commercial spaces across Accra. One-off visits or scheduled recurring care.",
   openGraph: {
-    title: "Pricing & Plans — Polished by Evestair Ghana",
+    title: "Pricing & Plans — Polished by Evestar Ghana",
     description:
       "Transparent, flexible cleaning plans for homes, offices, vehicles, and commercial spaces across Accra.",
     type: "website",

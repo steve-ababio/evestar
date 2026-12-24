@@ -1,4 +1,4 @@
-# Polished by Evestair Ghana
+# Polished by Evestar Ghana
 
 Professional cleaning and mobile vehicle care in Accra.
 

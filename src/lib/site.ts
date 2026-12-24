@@ -24,7 +24,7 @@ import truckBefore from "@/assets/works/truck-before.jpg"
 import truckAfter from "@/assets/works/truck-after.jpg"
 
 export const contact = {
-  name: "Polished by Evestair Ghana",
+  name: "Polished by Evestar Ghana",
   phoneDisplay: "+233 594 775 550",
   phoneHref: "tel:+233594775550",
   whatsapp: "233594775550",
@@ -45,26 +45,26 @@ export const images = {
   interior: resolveImg(interiorImg),
   vehicle: resolveImg(vehicleImg),
   event: resolveImg(eventImg),
-  chores:resolveImg(vacuumImg),
-  carpet:resolveImg(carpetImg),
-  moveInOut:resolveImg(moveInOutImg),
-  postConstruction:resolveImg(postConstructionImg),
-  commercial:resolveImg(commercialImg),
-  truck:resolveImg(truckImg),
-  sofa:resolveImg(sofaImg),
-  window:resolveImg(windowImg),
-  supplies:resolveImg(suppliesImg),
-  hero:resolveImg(bgImg),
-  eventsBefore:resolveImg(eventBefore),
-  eventsAfter:resolveImg(eventAfter),
-  carpetBefore:resolveImg(carpetBefore),
-  carpetAfter:resolveImg(carpetAfter),
-  moveBefore:resolveImg(moveBefore),
-  moveAfter:resolveImg(moveAfter),
-  windowBefore:resolveImg(windowBefore),
-  windowAfter:resolveImg(windowAfter),
-  truckBefore:resolveImg(truckBefore),
-  truckAfter:resolveImg(truckAfter),
+  chores: resolveImg(vacuumImg),
+  carpet: resolveImg(carpetImg),
+  moveInOut: resolveImg(moveInOutImg),
+  postConstruction: resolveImg(postConstructionImg),
+  commercial: resolveImg(commercialImg),
+  truck: resolveImg(truckImg),
+  sofa: resolveImg(sofaImg),
+  window: resolveImg(windowImg),
+  supplies: resolveImg(suppliesImg),
+  hero: resolveImg(bgImg),
+  eventsBefore: resolveImg(eventBefore),
+  eventsAfter: resolveImg(eventAfter),
+  carpetBefore: resolveImg(carpetBefore),
+  carpetAfter: resolveImg(carpetAfter),
+  moveBefore: resolveImg(moveBefore),
+  moveAfter: resolveImg(moveAfter),
+  windowBefore: resolveImg(windowBefore),
+  windowAfter: resolveImg(windowAfter),
+  truckBefore: resolveImg(truckBefore),
+  truckAfter: resolveImg(truckAfter),
 };
 
 export type ServiceProcessStep = {
@@ -396,7 +396,7 @@ export const processSteps = [
   },
 ] as const;
 
-// Reviews from Polished by Evestair's UK operations, published on Bark.
+// Reviews from Polished by Evestar's UK operations, published on Bark.
 export const testimonials = [
   { name: "James Bryson", date: "14 June 2026", text: "Excellent, thorough service from start to finish. Highly recommended." },
   { name: "Olivia Guillum Scott", date: "1 June 2026", text: "Professional, punctual and left everything spotless." },
