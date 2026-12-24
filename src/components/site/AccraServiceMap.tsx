@@ -493,26 +493,6 @@ export function AccraServiceMap({
           </button>
         </div>
 
-        {/* Bottom-Left Floating Address Card */}
-        <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-xl bg-white/95 px-4 py-3 shadow-md backdrop-blur-sm">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint text-primary">
-            <MapPin className="size-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-primary">{MAIN_OFFICE.address}</p>
-            <p className="text-[11px] text-muted-foreground">{MAIN_OFFICE.city}</p>
-          </div>
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Get directions to Walnut Street, East Legon"
-            className="ml-2 grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-accent"
-          >
-            <ArrowUpRight className="size-3.5" />
-          </a>
-        </div>
-
         {/* Bottom-Right Zoom Controls */}
         <div className="absolute right-4 bottom-4 z-10 flex flex-col overflow-hidden rounded-lg bg-white/95 shadow-md backdrop-blur-sm">
           <button

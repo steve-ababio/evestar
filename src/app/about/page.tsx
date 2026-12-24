@@ -98,7 +98,8 @@ export default function AboutPage() {
                   We believe professional cleaning is about more than removing dirt — it is presentation,
                   reliability, consistency, hygiene, and attention to detail. Our trained and supervised team
                   uses commercial-grade products, professional equipment, and structured service checklists to
-                  complete every assignment to a high standard.
+                  complete every assignment to a high standard — delivering{" "}
+                  <span className="font-medium text-primary">a sparkling touch you can trust.</span>
                 </p>
               </ScrollReveal>
 

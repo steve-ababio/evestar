@@ -336,7 +336,8 @@ export function HomeContent() {
             <ScrollReveal direction="up" distance={22} delay={0.12}>
               <p className="mt-5 text-muted-foreground">
                 Polished by Evestar is a UK-founded cleaning brand, now bringing the same consistent standards to
-                residential, commercial, industrial and event clients across Accra.
+                residential, commercial, industrial and event clients across Accra —{" "}
+                <span className="font-medium text-primary">a sparkling touch you can trust.</span>
               </p>
             </ScrollReveal>
             <StaggerGroup as="ul" stagger={0.1} delay={0.2} className="mt-6 space-y-3 text-sm text-foreground">
