@@ -75,7 +75,7 @@ export function ServiceCard({ s }: { s: Service }) {
         <div className="px-2 pt-2 h-full w-full">
           <img
             src={s.image}
-            alt={`${s.title} by Polished by Evestair in Accra`}
+            alt={`${s.title} by Polished by Evestar in Accra`}
             loading="lazy"
             width={1200}
             height={912}
@@ -403,19 +403,17 @@ export function Steps() {
             <div key={s.step} className={placementClass}>
               {reduced ? (
                 <article
-                  className={`relative flex items-center rounded-[1.75rem] border p-4 sm:p-6 md:p-7 ${
-                    s.variant === "mint"
-                      ? "bg-[#edf8ed] text-primary"
-                      : "bg-white text-primary"
-                  }`}
+                  className={`relative flex items-center rounded-[1.75rem] border p-4 sm:p-6 md:p-7 ${s.variant === "mint"
+                    ? "bg-[#edf8ed] text-primary"
+                    : "bg-white text-primary"
+                    }`}
                 >
                   {/* Left vertical pill capsule */}
                   <div
-                    className={`flex w-8 sm:w-10 shrink-0 flex-col items-center justify-center self-stretch rounded-full py-3 sm:py-4 ${
-                      s.variant === "mint"
-                        ? "bg-[#0c4a34] text-white"
-                        : "bg-[#181d1a] text-white"
-                    }`}
+                    className={`flex w-8 sm:w-10 shrink-0 flex-col items-center justify-center self-stretch rounded-full py-3 sm:py-4 ${s.variant === "mint"
+                      ? "bg-[#0c4a34] text-white"
+                      : "bg-[#181d1a] text-white"
+                      }`}
                   >
                     <span className="select-none text-[10px] sm:text-[11px] font-semibold tracking-wider text-white uppercase [writing-mode:vertical-rl] rotate-180">
                       {s.tag}
@@ -426,11 +424,10 @@ export function Steps() {
                   <div className="ml-3.5 flex-1 sm:ml-5 md:ml-6">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <span
-                        className={`grid size-8 sm:size-10 shrink-0 place-items-center rounded-xl ${
-                          s.variant === "mint"
-                            ? "bg-white/90 text-[#0c4a34]"
-                            : "bg-secondary text-primary"
-                        }`}
+                        className={`grid size-8 sm:size-10 shrink-0 place-items-center rounded-xl ${s.variant === "mint"
+                          ? "bg-white/90 text-[#0c4a34]"
+                          : "bg-secondary text-primary"
+                          }`}
                       >
                         <Icon className="size-4 sm:size-5" />
                       </span>
@@ -446,20 +443,18 @@ export function Steps() {
                 </article>
               ) : (
                 <motion.article
-                  className={`relative flex items-center rounded-[1.75rem] p-4 transition-colors sm:p-6 md:p-7 ${
-                    s.variant === "mint"
-                      ? "bg-[#edf8ed] text-primary"
-                      : "bg-white text-primary border"
-                  }`}
+                  className={`relative flex items-center rounded-[1.75rem] p-4 transition-colors sm:p-6 md:p-7 ${s.variant === "mint"
+                    ? "bg-[#edf8ed] text-primary"
+                    : "bg-white text-primary border"
+                    }`}
                 >
                   {/* Left vertical pill capsule */}
                   <motion.div
                     style={{ scale: pillScales[i] }}
-                    className={`flex w-8 sm:w-10 shrink-0 flex-col items-center justify-center self-stretch rounded-full py-3 sm:py-4 transition-transform ${
-                      s.variant === "mint"
-                        ? "bg-[#0c4a34] text-white"
-                        : "bg-[#181d1a] text-white"
-                    }`}
+                    className={`flex w-8 sm:w-10 shrink-0 flex-col items-center justify-center self-stretch rounded-full py-3 sm:py-4 transition-transform ${s.variant === "mint"
+                      ? "bg-[#0c4a34] text-white"
+                      : "bg-[#181d1a] text-white"
+                      }`}
                   >
                     <span className="select-none text-[10px] sm:text-[11px] font-semibold tracking-wider text-white uppercase [writing-mode:vertical-rl] rotate-180">
                       {s.tag}
@@ -507,7 +502,7 @@ export function Steps() {
                     )}
                   </div>
                   {reduced ? (
-                    <svg className="-mt-0.5 size-3.5 text-emerald-500" viewBox="0 0 10 10" fill="none">
+                    <svg aria-hidden="true" className="-mt-0.5 size-3.5 text-emerald-500" viewBox="0 0 10 10" fill="none">
                       <path
                         d="M 2 3 L 5 7 L 8 3"
                         stroke="currentColor"
@@ -518,6 +513,7 @@ export function Steps() {
                     </svg>
                   ) : (
                     <motion.svg
+                      aria-hidden="true"
                       style={{ opacity: arrowOpacities[i] }}
                       className="-mt-0.5 size-3.5 text-emerald-500"
                       viewBox="0 0 10 10"
@@ -638,10 +634,10 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
         reduced
           ? undefined
           : {
-              y: -6,
-              scale: 1.01,
-              transition: { type: "spring", stiffness: 260, damping: 24 },
-            }
+            y: -6,
+            scale: 1.01,
+            transition: { type: "spring", stiffness: 260, damping: 24 },
+          }
       }
       className="group flex h-full flex-col justify-between rounded-[2rem] bg-white p-7 sm:p-9 shadow-soft"
     >
@@ -660,7 +656,7 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
           <blockquote className="text-lg leading-[1.35] font-medium tracking-tight text-[#161616] sm:text-xl md:text-[1.35rem]">
             {t.text}
           </blockquote>
-          <div className="mt-4 flex gap-1 text-accent" aria-label="5 out of 5 stars">
+          <div className="mt-4 flex gap-1 text-accent" role="img" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="size-3.5 fill-current" />
             ))}
@@ -674,6 +670,7 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
           <div className="flex items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-[#161616]">{t.name}, Bark</p>
             <span
+              role="img"
               title="Verified client"
               aria-label="Verified client"
               className="inline-grid size-4 shrink-0 place-items-center rounded-full bg-accent text-white"
@@ -725,7 +722,7 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs text-muted-foreground">
-          These reviews are from customers of Polished by Evestair&apos;s UK operations, published on Bark.
+          These reviews are from customers of Polished by Evestar&apos;s UK operations, published on Bark.
         </p>
 
         {pageCount > 1 && (
@@ -741,9 +738,8 @@ export function TestimonialGrid({ limit }: { limit?: number }) {
                     aria-selected={active}
                     aria-label={`Show reviews page ${i + 1}`}
                     onClick={() => goToPage(i)}
-                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                      active ? "w-7 bg-primary" : "w-2 bg-primary/20 hover:bg-primary/45"
-                    }`}
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${active ? "w-7 bg-primary" : "w-2 bg-primary/20 hover:bg-primary/45"
+                      }`}
                   />
                 );
               })}
@@ -823,7 +819,7 @@ export function FinalCta() {
               <Button asChild variant="soft" size="xl">
                 <a
                   href={whatsappLink(
-                    "Hello Polished by Evestair Ghana, I'd like to enquire about your services.",
+                    "Hello Polished by Evestar Ghana, I'd like to enquire about your services.",
                   )}
                   target="_blank"
                   rel="noreferrer"

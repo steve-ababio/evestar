@@ -65,9 +65,11 @@ export function PricingCards() {
               return (
                 <button
                   key={cat.id}
+                  id={`pricing-tab-${cat.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={`pricing-panel-${cat.id}`}
                   onClick={() => handleCategoryChange(cat.id)}
                   onMouseEnter={() => setHoveredCategory(cat.id)}
                   onMouseLeave={() => setHoveredCategory(null)}
@@ -114,6 +116,9 @@ export function PricingCards() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
+            id={`pricing-panel-${currentCategory.id}`}
+            role="tabpanel"
+            aria-labelledby={`pricing-tab-${currentCategory.id}`}
             initial={reduced ? undefined : { opacity: 0, y: 14 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, y: -14 }}
@@ -141,6 +146,7 @@ export function PricingCards() {
                   type="button"
                   role="switch"
                   aria-checked={isRecurring}
+                  aria-label="Toggle recurring billing plan to save 20%"
                   onClick={handleBillingToggle}
                   className="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >

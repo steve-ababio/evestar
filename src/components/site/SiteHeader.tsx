@@ -146,6 +146,7 @@ export function SiteHeader() {
           >
             <Link
               href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
               onMouseEnter={() => setHoveredHref("/")}
               onFocus={() => setHoveredHref("/")}
               className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${pathname === "/"
@@ -191,6 +192,9 @@ export function SiteHeader() {
             >
               <Link
                 href="/services"
+                aria-current={isServicesActive ? "page" : undefined}
+                aria-expanded={servicesOpen}
+                aria-haspopup="true"
                 onClick={closeServicesImmediately}
                 className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${isServicesActive
                     ? "text-accent font-semibold"
@@ -230,6 +234,7 @@ export function SiteHeader() {
                 <Link
                   key={n.href}
                   href={n.href}
+                  aria-current={isActive ? "page" : undefined}
                   onMouseEnter={() => setHoveredHref(n.href)}
                   onFocus={() => setHoveredHref(n.href)}
                   className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-[13px] tracking-[-0.01em] transition-colors ${isActive
@@ -280,6 +285,7 @@ export function SiteHeader() {
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-navigation-drawer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {open ? (
@@ -377,6 +383,9 @@ export function SiteHeader() {
       <AnimatePresence initial={false}>
         {open && (
           <motion.nav
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
             initial={reduced ? { opacity: 0 } : { height: 0 }}
             animate={reduced ? { opacity: 1 } : { height: "100dvh" }}
             exit={reduced ? { opacity: 0 } : { height: 0 }}
@@ -387,9 +396,7 @@ export function SiteHeader() {
             <div className="flex h-[100dvh] flex-col justify-between px-6 pt-5 pb-10">
               {/* Top Header Row inside Curtain */}
               <div className="flex items-center justify-between">
-                <div onClick={() => setOpen(false)}>
-                  <Logo />
-                </div>
+                <Logo />
                 <motion.button
                   whileTap={reduced ? undefined : { scale: 0.9 }}
                   onClick={() => setOpen(false)}
@@ -419,6 +426,7 @@ export function SiteHeader() {
                     >
                       <Link
                         href={n.href}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpen(false)}
                         className={`inline-block rounded-full px-5 py-2 text-2xl tracking-tight transition-colors ${isActive
                             ? "font-semibold text-accent"

@@ -432,7 +432,11 @@ export function AccraServiceMap({
       </div>
 
       {/* Full-Width 3D Map Frame */}
-      <div className="relative h-[24rem] w-full overflow-hidden rounded-[2rem] sm:h-[30rem] lg:h-[36rem]">
+      <div
+        role="region"
+        aria-label="Interactive 3D map of Polished by Evestar main office in East Legon, Accra"
+        className="relative h-[24rem] w-full overflow-hidden rounded-[2rem] sm:h-[30rem] lg:h-[36rem]"
+      >
         <div ref={mapContainerRef} className="h-full w-full" style={{ width: "100%", height: "100%" }} />
 
         {/* Top-Right View Controls (3D Toggle, Rotate Left/Right, Auto-Orbit, Recenter) */}
@@ -440,6 +444,8 @@ export function AccraServiceMap({
           <button
             type="button"
             onClick={handleToggle3D}
+            aria-pressed={is3D}
+            aria-label={is3D ? "Switch to 2D top-down view" : "Switch to 3D perspective view"}
             title={is3D ? "Switch to 2D top-down" : "Switch to 3D perspective"}
             className={`flex h-8 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition-colors ${is3D ? "bg-primary text-primary-foreground" : "text-primary hover:bg-muted"
               }`}
@@ -468,6 +474,7 @@ export function AccraServiceMap({
           <button
             type="button"
             onClick={() => setIsOrbiting((v) => !v)}
+            aria-pressed={isOrbiting}
             title={isOrbiting ? "Stop 3D orbit" : "Auto-orbit 3D view"}
             aria-label={isOrbiting ? "Stop 3D orbit" : "Auto-orbit 3D view"}
             className={`grid size-8 cursor-pointer place-items-center rounded-md transition-colors ${isOrbiting ? "bg-accent text-accent-foreground" : "text-primary hover:bg-muted"

@@ -64,6 +64,7 @@ export function QuoteSplitLayout({ defaultService = "" }: { defaultService?: str
 
           {/* Bottom Frosted Testimonial Card */}
           <div
+            aria-live="polite"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}

@@ -102,14 +102,22 @@ export function QuoteForm({
   }
 
   const err = (k: string) =>
-    errors[k] ? <p className="mt-1.5 text-xs text-destructive">{errors[k]}</p> : null;
+    errors[k] ? (
+      <p id={`quote-error-${k}`} role="alert" className="mt-1.5 text-xs text-destructive">
+        {errors[k]}
+      </p>
+    ) : null;
   const field = embedded
     ? "h-11 rounded-xl border-border/80 bg-muted/40"
     : "h-11 rounded-xl bg-card";
 
   if (sent) {
     return (
-      <div className={embedded ? "py-10 text-center" : "rounded-2xl bg-card p-10 text-center shadow-soft"}>
+      <div
+        role="status"
+        aria-live="polite"
+        className={embedded ? "py-10 text-center" : "rounded-2xl bg-card p-10 text-center shadow-soft"}
+      >
         <CheckCircle2 className="mx-auto size-10 text-accent" />
         <h3 className="mt-4 text-3xl text-primary">Thank you.</h3>
         <p className="mx-auto mt-3 max-w-md text-muted-foreground">
@@ -138,6 +146,8 @@ export function QuoteForm({
         <select
           id="service"
           value={service}
+          aria-invalid={Boolean(errors.service)}
+          aria-describedby={errors.service ? "quote-error-service" : undefined}
           onChange={(e) => handleServiceChange(e.target.value)}
           className={`${field} mt-2 w-full border border-input px-3 text-sm`}
         >
@@ -152,17 +162,40 @@ export function QuoteForm({
       </div>
       <div>
         <Label htmlFor="name">Full name *</Label>
-        <Input id="name" name="name" autoComplete="name" className={`${field} mt-2`} />
+        <Input
+          id="name"
+          name="name"
+          autoComplete="name"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "quote-error-name" : undefined}
+          className={`${field} mt-2`}
+        />
         {err("name")}
       </div>
       <div>
         <Label htmlFor="phone">Phone / WhatsApp *</Label>
-        <Input id="phone" name="phone" type="tel" autoComplete="tel" className={`${field} mt-2`} />
+        <Input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? "quote-error-phone" : undefined}
+          className={`${field} mt-2`}
+        />
         {err("phone")}
       </div>
       <div>
         <Label htmlFor="email">Email *</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" className={`${field} mt-2`} />
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "quote-error-email" : undefined}
+          className={`${field} mt-2`}
+        />
         {err("email")}
       </div>
       <div>
@@ -171,7 +204,14 @@ export function QuoteForm({
       </div>
       <div>
         <Label htmlFor="location">Location in Accra *</Label>
-        <Input id="location" name="location" placeholder="e.g. East Legon" className={`${field} mt-2`} />
+        <Input
+          id="location"
+          name="location"
+          placeholder="e.g. East Legon"
+          aria-invalid={Boolean(errors.location)}
+          aria-describedby={errors.location ? "quote-error-location" : undefined}
+          className={`${field} mt-2`}
+        />
         {err("location")}
       </div>
       <div>
@@ -184,6 +224,8 @@ export function QuoteForm({
           id="details"
           name="details"
           rows={embedded ? 4 : 5}
+          aria-invalid={Boolean(errors.details)}
+          aria-describedby={errors.details ? "quote-error-details" : undefined}
           className={embedded ? "mt-2 rounded-xl border-border/80 bg-muted/40" : "mt-2 rounded-xl bg-card"}
           placeholder={
             selected ? fieldHints[selected.category] : "Describe the space, vehicle or event and what you need"

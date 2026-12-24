@@ -311,6 +311,7 @@ export function BeforeAfterShowcase({ defaultShowAll = false }: { defaultShowAll
               <button
                 key={cat}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setCategory(cat)}
                 className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
                   active

@@ -250,34 +250,6 @@ export function HomeContent() {
               </motion.ul>
             </div>
           </div>
-
-          {/* Live Cleaning Indicator Card (Hero bottom-right on desktop) */}
-          {/* <motion.div
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55, ease: EASE_OUT_EXPO }}
-            className="absolute right-6 bottom-6 z-20 hidden items-center gap-3.5 rounded-2xl border border-white/40 bg-white/92 px-4 py-2.5 shadow-soft backdrop-blur-md md:flex"
-          > */}
-          {/* <img
-              src="/images/robot-cleaner.svg"
-              alt="Animated robot cleaner sweeping dust"
-              width={84}
-              height={60}
-              className="h-14 w-20 shrink-0 object-contain"
-            /> */}
-          {/* <div className="pr-1">
-              <div className="flex items-center gap-1.5">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                <span className="text-xs font-semibold text-primary">Cleaning in progress</span>
-              </div>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Active crews across Accra
-              </p>
-            </div> */}
-          {/* </motion.div> */}
         </div>
       </section>
 
@@ -393,6 +365,45 @@ export function HomeContent() {
         </div>
       </section>
 
+      {/* Services */}
+      <section className="container-page py-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <ScrollReveal direction="left" distance={28}>
+            <Eyebrow>Our services</Eyebrow>
+            <h2 className="mt-3 max-w-md text-4xl leading-tight text-primary">Here&apos;s What We Can Do for You</h2>
+          </ScrollReveal>
+          <Button asChild variant="soft">
+            <Link href="/services">View all services</Link>
+          </Button>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              className="group flex h-full flex-col rounded-3xl bg-secondary p-3"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  width={1200}
+                  height={912}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <h3 className="text-xl text-primary">{s.title}</h3>
+                <span className="mt-4 flex items-center justify-between rounded-full bg-card px-4 py-2 text-sm font-medium text-primary">
+                  Learn more{" "}
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
       {/* Experience panel */}
       <section className="container-page">
         <div className="relative rounded-[2rem] bg-accent px-4 pt-14 pb-20 sm:px-6 sm:pt-16 sm:pb-24 text-center md:px-12">
@@ -457,46 +468,6 @@ export function HomeContent() {
               <path d="M0 24H24C10.745 24 0 13.255 0 0V24Z" fill="currentColor" />
             </svg>
           </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="container-page py-14">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <ScrollReveal direction="left" distance={28}>
-            <Eyebrow>Our services</Eyebrow>
-            <h2 className="mt-3 max-w-md text-4xl leading-tight text-primary">Here&apos;s What We Can Do for You</h2>
-          </ScrollReveal>
-          <Button asChild variant="soft">
-            <Link href="/services">View all services</Link>
-          </Button>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="group flex h-full flex-col rounded-3xl bg-secondary p-3"
-            >
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  loading="lazy"
-                  width={1200}
-                  height={912}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <h3 className="text-xl text-primary">{s.title}</h3>
-                <span className="mt-4 flex items-center justify-between rounded-full bg-card px-4 py-2 text-sm font-medium text-primary">
-                  Learn more{" "}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
-          ))}
         </div>
       </section>
 
