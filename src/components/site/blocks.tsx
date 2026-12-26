@@ -70,33 +70,70 @@ export function PageIntro({
 
 export function ServiceCard({ s }: { s: Service }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors">
-      <Link href={`/services/${s.slug}`} className="block aspect-[4/3] overflow-hidden">
-        <div className="px-2 pt-2 h-full w-full">
-          <img
-            src={s.image}
-            alt={`${s.title} by Polished by Evestar in Accra`}
-            loading="lazy"
-            width={1200}
-            height={912}
-            className="h-full w-full rounded-xl object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-          />
-        </div>
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border/70 bg-white p-2 text-primary shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-accent/40">
+      {/* Top Visual Stage */}
+      <Link
+        href={`/services/${s.slug}`}
+        className="relative block aspect-[16/10] w-full overflow-hidden rounded-[1.3rem] bg-muted"
+      >
+        <img
+          src={s.image}
+          alt={`${s.title} by Polished by Evestar in Accra`}
+          loading="lazy"
+          width={1200}
+          height={912}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/35 via-transparent to-transparent"
+        />
+        <span className="absolute top-2.5 right-2.5 rounded-full border border-white/60 bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-primary shadow-xs backdrop-blur-md">
+          {s.category}
+        </span>
       </Link>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="eyebrow">{s.category}</p>
-        <h3 className="mt-2 text-2xl text-primary">{s.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.tagline}</p>
-        <div className="mt-6 flex items-center justify-between">
+
+      {/* Bottom Brand-Harmonious Mint-Ice Nested Tray */}
+      <div className="mt-2 flex flex-1 flex-col justify-between rounded-[1.35rem] bg-secondary/75 p-4 text-primary">
+        <div className="text-center">
+          <h3 className="text-base leading-snug font-semibold tracking-tight text-primary">
+            {s.title}
+          </h3>
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+            {s.tagline}
+          </p>
+        </div>
+
+        {/* 2-Column Spec Row */}
+        <div className="mt-3.5 grid grid-cols-2 divide-x divide-primary/10 border-y border-primary/10 py-2 text-center">
+          <div className="px-2">
+            <span className="block text-xs font-semibold text-primary">
+              {s.process.length} Stages
+            </span>
+            <span className="block text-[10px] text-muted-foreground">Workflow</span>
+          </div>
+          <div className="px-2">
+            <span className="block text-xs font-semibold text-primary">
+              {s.coverage.length} Points
+            </span>
+            <span className="block text-[10px] text-muted-foreground">Checklist</span>
+          </div>
+        </div>
+
+        {/* Bottom Pill Action Controls */}
+        <div className="mt-3.5 flex items-center gap-2">
           <Link
             href={`/services/${s.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-accent"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-border/80 bg-white px-3 py-2 text-[11px] font-semibold text-primary transition-colors hover:bg-mint"
           >
-            Learn more{" "}
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            Details
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
-          <Link href={`/quote?service=${s.slug}`} className="text-sm text-muted-foreground transition-colors hover:text-accent">
-            Get a quote
+          <Link
+            href={`/quote?service=${s.slug}`}
+            className="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-3 py-2 text-[11px] font-semibold text-primary-foreground transition-colors hover:bg-accent"
+          >
+            Get Quote
           </Link>
         </div>
       </div>

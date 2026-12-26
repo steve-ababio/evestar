@@ -177,7 +177,7 @@ export default async function ServiceDetailPage({
       <section className="section border-t border-border bg-muted/60">
         <div className="container-page">
           <SplitTextReveal as="h2" text="Related services" className="mb-10 text-4xl text-primary" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {related.map((r) => (
               <ServiceCard key={r.slug} s={r} />
             ))}
